@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T09:40:00.000Z",
+  "title": "Design System: Kleio Web",
+  "extensions": {
+    "colorMeta": {
+      "stage": {
+        "role": "neutral",
+        "displayName": "Velvet Stage",
+        "canonical": "#0A090C",
+        "tonalRamp": ["#050406", "#0A090C", "#16141B", "#26232E", "#3B3647", "#59526B", "#867D9E", "#C4BDD6"]
+      },
+      "deck": {
+        "role": "neutral",
+        "displayName": "Floating Deck",
+        "canonical": "#141218",
+        "tonalRamp": ["#0A090C", "#141218", "#231F2B", "#363042", "#4F4761", "#706687", "#9C92B3", "#D4CEE0"]
+      },
+      "pill": {
+        "role": "neutral",
+        "displayName": "Control Pill",
+        "canonical": "#1E1B24",
+        "tonalRamp": ["#0F0E12", "#1E1B24", "#302B3B", "#474057", "#635B78", "#877E9E", "#B3ABC7", "#E2DDEB"]
+      },
+      "pearl": {
+        "role": "neutral",
+        "displayName": "Stage Pearl",
+        "canonical": "#F6F3F6",
+        "tonalRamp": ["#262226", "#453E45", "#696069", "#8F858F", "#B5ABB5", "#D6CED6", "#EBE6EB", "#F6F3F6"]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Velvet Mist",
+        "canonical": "#ABA3B0",
+        "tonalRamp": ["#1F1C21", "#3B3640", "#595261", "#786F82", "#948A9E", "#ABA3B0", "#CFC9D4", "#EFEBF2"]
+      },
+      "berry": {
+        "role": "primary",
+        "displayName": "Kleio Berry-Plum",
+        "canonical": "#A33556",
+        "tonalRamp": ["#3B0E1C", "#661B32", "#872745", "#A33556", "#C25173", "#D97C98", "#EDB0C2", "#FAE1E9"]
+      },
+      "berry-bright": {
+        "role": "primary",
+        "displayName": "Bright Berry",
+        "canonical": "#BA4065",
+        "tonalRamp": ["#451121", "#75203A", "#992E4F", "#BA4065", "#D46284", "#E68FA9", "#F5BECD", "#FCE8EE"]
+      },
+      "rose": {
+        "role": "primary",
+        "displayName": "Soft Rose",
+        "canonical": "#F2A8BC",
+        "tonalRamp": ["#4F1828", "#7A2B42", "#A64561", "#CF6D89", "#F2A8BC", "#F7C2D0", "#FCDCE4", "#FEF2F5"]
+      },
+      "amber-soft": {
+        "role": "secondary",
+        "displayName": "Amber Soft",
+        "canonical": "#E9C193",
+        "tonalRamp": ["#453017", "#6E4E28", "#996F3D", "#C4955C", "#E9C193", "#F0D3B0", "#F7E6D1", "#FCF5ED"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero 3-line statement h1." },
+      "headline": { "displayName": "Headline", "purpose": "Primary section h2 headings." },
+      "title": { "displayName": "Title", "purpose": "Workbench and feature h3 headings." },
+      "body": { "displayName": "Body", "purpose": "Bilingual ID/EN descriptions and FAQ answers." },
+      "label": { "displayName": "Label / Mono", "purpose": "Release versions, control labels, and specs." },
+      "micro": { "displayName": "Micro / Mono", "purpose": "Compact badges and timestamps." }
+    },
+    "shadows": [
+      {
+        "name": "hero-float",
+        "value": "0 48px 120px -24px rgba(0, 0, 0, 0.95)",
+        "purpose": "Deep ambient lift beneath the frameless Now Playing hero window."
+      },
+      {
+        "name": "berry-glow",
+        "value": "0 18px 46px -10px rgba(163, 53, 86, 0.75)",
+        "purpose": "Warm focal halo beneath the primary Windows download pill."
+      }
+    ],
+    "motion": [
+      {
+        "name": "waveform-pulse",
+        "value": "1.15s ease-in-out infinite",
+        "purpose": "Real-time bar pulse inside the Dynamic Island preview, disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Berry-Plum Pill CTA",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Borderless full-pill Windows download CTA with soft berry elevation glow.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Unduh untuk Windows</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--color-berry, #A33556); color: #FFFFFF; padding: 16px 28px; border-radius: 9999px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 18px 46px -10px rgba(163, 53, 86, 0.75); transition: background 0.18s ease; } .ds-btn-primary:hover { background: var(--color-berry-bright, #BA4065); } .ds-btn-primary:focus-visible { outline: 2px solid #F2A8BC; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Deck Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Borderless dark deck pill button for Changelog.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Changelog · v0.6.2</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: var(--color-deck, #141218); color: var(--color-pearl, #F6F3F6); padding: 16px 24px; border-radius: 9999px; font-family: 'IBM Plex Sans', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.18s ease; } .ds-btn-secondary:hover { background: var(--color-pill, #1E1B24); }"
+    },
+    {
+      "name": "Borderless Mode Pill",
+      "kind": "chip",
+      "refersTo": "chip-active",
+      "description": "Full-pill tonal selector for Dynamic Island, Karaoke, and Themes.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-active\">Pill</button><button class=\"ds-chip\">Mac Notch</button><button class=\"ds-chip\">Vinyl Bar</button></div>",
+      "css": ".ds-chip-row { display: flex; gap: 8px; } .ds-chip { border: none; background: var(--color-pill, #1E1B24); color: var(--color-pearl, #F6F3F6); border-radius: 9999px; padding: 8px 16px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background 0.15s ease; } .ds-chip:hover { background: rgba(255,255,255,0.1); } .ds-chip-active { background: var(--color-berry, #A33556); color: #FFFFFF; }"
+    },
+    {
+      "name": "Floating Seamless Deck",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Borderless rounded-3xl tonal surface separating content cleanly from the stage.",
+      "html": "<div class=\"ds-panel\"><h4>SMTC &amp; Quick Settings</h4><p>Native media controls integrated seamlessly into Windows 11.</p></div>",
+      "css": ".ds-panel { background: var(--color-deck, #141218); color: var(--color-pearl, #F6F3F6); border-radius: 24px; padding: 28px; font-family: 'IBM Plex Sans', sans-serif; } .ds-panel h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; } .ds-panel p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--color-mist, #ABA3B0); }"
+    },
+    {
+      "name": "Floating Capsule Nav",
+      "kind": "nav",
+      "description": "Borderless header centering a dark rounded-full navigation capsule.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Kleio</span><div class=\"ds-capsule\"><a href=\"#\">Dynamic Island</a><a href=\"#\">Audio &amp; Lirik</a><a href=\"#\">FAQ</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; background: var(--color-stage, #0A090C); font-family: 'IBM Plex Sans', sans-serif; } .ds-brand { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; color: var(--color-pearl, #F6F3F6); } .ds-capsule { display: flex; gap: 4px; background: var(--color-deck, #141218); padding: 6px; border-radius: 9999px; font-size: 12px; } .ds-capsule a { color: var(--color-mist, #ABA3B0); text-decoration: none; padding: 6px 14px; border-radius: 9999px; } .ds-capsule a:hover { background: var(--color-pill, #1E1B24); color: var(--color-pearl, #F6F3F6); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cinematic Vinyl Horizon",
+    "overview": "Kleio Web unfolds as a borderless, scroll-choreographed dark audio showcase anchored by a floating smart-morphing dock navbar (FloatingNav) with active-section tracking and a live scroll progress trace. Deep midnight velvet (#09070B), specular floating decks (#141018), Warm Champagne Ivory (#FAF6F3) primary actions, and a dual Velvet Plum + Twilight Gold horizon glow frame Kleio's real Now Playing window in a scroll-driven 3D perspective reveal with orbiting Dynamic Island, Audio Engine, and Discord Rich Presence elements.",
+    "keyCharacteristics": [
+      "Completely borderless tonal hierarchy (#0A090C stage -> #141218 floating decks -> #1E1B24 interactive pills) with zero wireframe grid lines",
+      "Full-width spatial breathing room across desktop monitors",
+      "Signature Kleio Berry-Plum (#A33556) pill actions and Soft Rose (#F2A8BC) accents harmonizing effortlessly with Kleio's desktop artwork",
+      "Floating 3-layer hero collage pairing the frameless real Now Playing window with a live Dynamic Island above and Discord Rich Presence card overlapping below"
+    ],
+    "rules": [
+      {
+        "name": "The Zero-Wireframe Rule",
+        "body": "Never divide the layout with visible full-bleed horizontal or vertical border lines; convey every grouping strictly through tonal surface contrast (stage vs deck vs pill), generous spacing, and soft shadow depth.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do separate all sections and cards strictly with tonal surfaces (#0A090C / #141218 / #1E1B24), generous spacing, and ambient shadows—never harsh grid lines.",
+      "Do self-host Sora, IBM Plex Sans, and IBM Plex Mono from /fonts/.",
+      "Do preserve WCAG AA/AAA contrast, keyboard accessibility, prefers-reduced-motion, and live GitHub Releases fetching."
+    ],
+    "donts": [
+      "Don't add wireframe borders, full-width horizontal divider rules, Riff laptop bezels, or Auvalys cream-paper templates.",
+      "Don't fabricate download counts, GitHub stars, testimonials, or terminal installer commands.",
+      "Don't include the personal-only GitHub Now Playing Widget."
+    ]
+  }
+}

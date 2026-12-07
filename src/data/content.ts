@@ -1,0 +1,921 @@
+export type Locale = 'id' | 'en'
+
+export interface FaqItem {
+  q: string
+  a: string
+}
+
+export interface ContentBundle {
+  nav: {
+    features: string
+    posters: string
+    workbench: string
+    themes: string
+    download: string
+    faq: string
+    downloadCta: string
+  }
+  hero: {
+    brandTitle: string
+    tagline: string
+    downloadCta: string
+    changelogCta: string
+    sourceCta: string
+    terminalLabel: string
+    copyLabel: string
+    copiedLabel: string
+    metaLine: string
+  }
+  featurePreviews: {
+    heading: string
+    lead: string
+    dualDeck: {
+      title: string
+      body: string
+      deckALabel: string
+      deckBLabel: string
+      playingBadge: string
+      queuedBadge: string
+      crossfadeBtn: string
+      crossfadeNote: string
+    }
+    searchImport: {
+      title: string
+      body: string
+      placeholder: string
+      speedBadge: string
+      tabs: { id: 'all' | 'spotify' | 'local'; label: string }[]
+      fixMatchBadge: string
+    }
+    localVault: {
+      title: string
+      body: string
+      sleepLabel: string
+      normLabel: string
+      offlineReady: string
+    }
+    discordRpc: {
+      title: string
+      body: string
+      statusHeader: string
+      activityPrefix: string
+      streakPickLabel: string
+    }
+    win11: {
+      title: string
+      body: string
+      quickSettingsLabel: string
+      taskbarLabel: string
+      footprintNote: string
+    }
+    lyricCard: {
+      title: string
+      body: string
+      switchStyleBtn: string
+      exportBadge: string
+    }
+  }
+  posters: {
+    heading: string
+    lead: string
+    recapTab: string
+    lyricTab: string
+    exportBadge: string
+    pickStyleHint: string
+    recapHighlights: string[]
+    lyricHighlights: string[]
+    recapItems: { id: string; name: string; desc: string; src: string }[]
+    lyricItems: { id: string; name: string; desc: string; src: string }[]
+  }
+  workbench: {
+    heading: string
+    lead: string
+    tabs: {
+      island: string
+      dsp: string
+      lyrics: string
+    }
+    island: {
+      desktopCaption: string
+      styleLabel: string
+      waveLabel: string
+      togglePlay: string
+      togglePause: string
+      highlights: string[]
+    }
+    dsp: {
+      karaokeLabel: string
+      stage1Label: string
+      stage1Desc: string
+      stage2Label: string
+      stage2Desc: string
+      speedLabel: string
+      pitchLock: string
+      reverbLabel: string
+      eqLabel: string
+      resetBtn: string
+    }
+    lyrics: {
+      romajiToggleOn: string
+      romajiToggleOff: string
+      offsetLabel: string
+      importNote: string
+      tracks: {
+        id: 'jp' | 'kr'
+        langTag: string
+        title: string
+        artist: string
+        lines: { orig: string; romaji: string; active?: boolean }[]
+      }[]
+    }
+  }
+  themes: {
+    heading: string
+    lead: string
+    darkLabel: string
+    lightLabel: string
+    sidebarPlaying: string
+    sidebarLibrary: string
+    sidebarPlaylists: string
+    sidebarSettings: string
+    nowPlayingTag: string
+    upNextLabel: string
+    items: {
+      id: string
+      name: string
+      note: string
+      accent: string
+      accentSoft: string
+      darkBg: string
+      darkSurface: string
+      lightBg: string
+      lightSurface: string
+    }[]
+  }
+  downloadBand: {
+    heading: string
+    lead: string
+    winTitle: string
+    winSub: string
+    downloadBtn: string
+    releaseNotes: string
+    terminalTitle: string
+    terminalLead: string
+    terminalPoints: string[]
+    copyBtn: string
+    copiedBtn: string
+    smartScreenTitle: string
+    smartScreenBody: string
+    smartScreenSteps: string[]
+  }
+  faq: {
+    heading: string
+    lead: string
+    items: FaqItem[]
+  }
+  finale: {
+    heading: string
+    subtitle: string
+    downloadBtn: string
+    changelogBtn: string
+    badges: string[]
+  }
+  footer: {
+    tagline: string
+    platform: string
+    github: string
+    releases: string
+    issues: string
+  }
+}
+
+export const CONTENT: Record<Locale, ContentBundle> = {
+  id: {
+    nav: {
+      features: 'Fitur',
+      posters: 'Poster & Lirik',
+      workbench: 'Studio & Island',
+      themes: 'Tema',
+      download: 'Unduh',
+      faq: 'FAQ',
+      downloadCta: 'Unduh',
+    },
+    hero: {
+      brandTitle: 'Kleio',
+      tagline: 'Pemutar musik Windows yang langsung jalan.',
+      downloadCta: 'Unduh untuk Windows',
+      changelogCta: 'Changelog',
+      sourceCta: 'Kode Sumber',
+      terminalLabel: 'Atau instal via PowerShell:',
+      copyLabel: 'Salin',
+      copiedLabel: 'Tersalin',
+      metaLine: 'Windows 10/11 (64-bit) · Gratis, tanpa iklan, yt-dlp & deno sudah terpasang.',
+    },
+    featurePreviews: {
+      heading: 'Lihat langsung cara kerjanya.',
+      lead: 'Bukan sekadar daftar fitur — klik langsung setiap preview mini di bawah untuk merasakan pengalaman pemutar desktop Kleio.',
+      dualDeck: {
+        title: 'Streaming & Dual-Deck Gapless',
+        body: 'Putar YouTube, YouTube Music, serta Katalog HD (Deezer & iTunes) dengan perpindahan antar-lagu tanpa jeda, Crossfade 0–12 detik, dan Auto-Radio.',
+        deckALabel: 'DECK A',
+        deckBLabel: 'DECK B',
+        playingBadge: 'Memutar',
+        queuedBadge: 'Siap Crossfade',
+        crossfadeBtn: 'Simulasi Crossfade',
+        crossfadeNote: 'Crossfade 6 dtk · Auto-Radio Aktif',
+      },
+      searchImport: {
+        title: 'Impor Playlist & Ctrl+K Instan',
+        body: 'Bawa playlist Spotify publik atau CSV Exportify tanpa API key, rapikan hasil lewat Match Fixer (pratinjau 10 detik), dan cari perpustakaan dalam milidetik via SQLite FTS5.',
+        placeholder: 'Cari lagu, artis, atau playlist Spotify...',
+        speedBadge: 'FTS5 · 1.4 ms',
+        tabs: [
+          { id: 'all', label: 'Semua' },
+          { id: 'spotify', label: 'Spotify Import' },
+          { id: 'local', label: 'FLAC Lokal' },
+        ],
+        fixMatchBadge: 'Match Fixer 10 dtk',
+      },
+      localVault: {
+        title: 'File Lokal Lossless & Offline Vault',
+        body: 'Scan folder MP3, FLAC, M4A, OGG, WAV, dan OPUS milikmu atau simpan lagu streaming ke penyimpanan offline — lengkap dengan Sleep Timer & Volume Normalization.',
+        sleepLabel: 'Sleep Timer',
+        normLabel: 'Normalisasi Volume',
+        offlineReady: 'Siap Offline',
+      },
+      discordRpc: {
+        title: 'Discord Rich Presence & Streak',
+        body: 'Tampilkan lagu yang sedang diputar lengkap dengan sampul album dan progres di profil Discord, plus Listening Streak harian dengan nyawa bulanan & lencana milestone.',
+        statusHeader: 'SEDANG MENDENGARKAN KLEIO',
+        activityPrefix: 'oleh',
+        streakPickLabel: 'Coba lencana streak:',
+      },
+      win11: {
+        title: 'Native Windows 11 & Ringan 67 MB',
+        body: 'Dibangun dengan Tauri v2 + Rust (bukan Electron). Terintegrasi penuh dengan SMTC Quick Settings, kontrol thumbnail & progress bar Taskbar, Global Media Keys, dan System Tray.',
+        quickSettingsLabel: 'Windows 11 Quick Settings (SMTC)',
+        taskbarLabel: 'Taskbar Preview',
+        footprintNote: '67 MB Installer · Tauri v2 + Rust',
+      },
+      lyricCard: {
+        title: 'Lirik Tersinkron & Ekspor Lyric Card',
+        body: 'Lirik otomatis dari LRCLIB + dukungan file .lrc lokal, lengkap dengan pembuat poster Lyric Card resolusi tinggi siap ekspor ke PNG.',
+        switchStyleBtn: 'Ganti Gaya Poster',
+        exportBadge: 'Ekspor PNG HD',
+      },
+    },
+    posters: {
+      heading: 'Poster Recap & Kartu Lirik siap bagikan.',
+      lead: 'Rangkum statistik dengar 30 hari terakhir jadi Poster Recap bergaya scrapbook atau editorial, dan ekspor potongan lirik favorit dalam 7 tema Kartu Lirik resolusi tinggi langsung dari Kleio.',
+      recapTab: 'Poster Recap (2)',
+      lyricTab: 'Kartu Lirik (7)',
+      exportBadge: 'Ekspor PNG HD · Langsung dari Kleio',
+      pickStyleHint: 'Klik gaya untuk melihat preview penuh',
+      recapHighlights: [
+        'Otomatis merangkum total menit dengar, jumlah putar, artis, Top 5 lagu, Top 3 artis, & lencana Streak',
+        'Dua gaya siap pakai: Scrapbook kolase kertas & Editorial minimal yang bersih',
+        'Tanpa aplikasi tambahan — klik ekspor dan langsung jadi PNG tajam untuk Story atau Discord',
+      ],
+      lyricHighlights: [
+        'Pilih baris lirik mana saja dari lagu yang sedang diputar lalu ubah jadi kartu poster instan',
+        '7 gaya visual: Aurora Dark, Aurora Light, Scrapbook Polaroid, Foto Latar, Ambient Gradient, Minimal Dark, & Minimal Light',
+        'Mendukung latar foto kustom dan watermark Kleio rapi siap dibagikan',
+      ],
+      recapItems: [
+        {
+          id: 'recap-scrapbook',
+          name: 'Scrapbook Kolase',
+          desc: 'Kolase kertas robek, label peringkat 1–5, dan bar artis sapuan kuas.',
+          src: '/assets/posters/recap-scrapbook.jpg',
+        },
+        {
+          id: 'recap-minimal',
+          name: 'Editorial Minimal',
+          desc: 'Tata letak gelap bersih dengan daftar Top Tracks, jumlah putar, & Top Artists.',
+          src: '/assets/posters/recap-minimal.jpg',
+        },
+      ],
+      lyricItems: [
+        {
+          id: 'lyric-aurora-dark',
+          name: 'Aurora Dark',
+          desc: 'Gelombang aurora bercahaya dengan kartu kaca gelap & cover melingkar.',
+          src: '/assets/posters/lyric-aurora-dark.jpg',
+        },
+        {
+          id: 'lyric-aurora-light',
+          name: 'Aurora Light',
+          desc: 'Nuansa pastel aurora terang yang lembut dengan kartu frosted putih.',
+          src: '/assets/posters/lyric-aurora-light.jpg',
+        },
+        {
+          id: 'lyric-scrapbook',
+          name: 'Scrapbook Polaroid',
+          desc: 'Foto polaroid berplester, kertas sobek, stabilo lirik, & detail barcode.',
+          src: '/assets/posters/lyric-scrapbook.jpg',
+        },
+        {
+          id: 'lyric-photo',
+          name: 'Foto Latar Kustom',
+          desc: 'Gunakan foto latar bokeh/kustom dengan gradasi bawah agar lirik tetap tajam.',
+          src: '/assets/posters/lyric-photo.jpg',
+        },
+        {
+          id: 'lyric-gradient',
+          name: 'Ambient Gradient',
+          desc: 'Gradasi kabur lembut yang mengambil warna atmosfer sampul album.',
+          src: '/assets/posters/lyric-gradient.jpg',
+        },
+        {
+          id: 'lyric-dark',
+          name: 'Minimal Dark',
+          desc: 'Kartu gelap bersih dengan tipografi lirik tebal kontras tinggi.',
+          src: '/assets/posters/lyric-dark.jpg',
+        },
+        {
+          id: 'lyric-light',
+          name: 'Minimal Light',
+          desc: 'Kartu terang hangat bernuansa blush-ivory yang tenang dan rapi.',
+          src: '/assets/posters/lyric-light.jpg',
+        },
+      ],
+    },
+    workbench: {
+      heading: 'Kendalikan audio & Island langsung dari sini.',
+      lead: 'Eksplorasi tiga ruang kerja utama Kleio — dari Dynamic Island melayang di desktop Windows sampai DSP Karaoke & romanisasi lirik otomatis.',
+      tabs: {
+        island: 'Dynamic Island 6×6',
+        dsp: 'Karaoke & Audio DSP',
+        lyrics: 'Easy Lyrics & Sync',
+      },
+      island: {
+        desktopCaption: 'Simulasi Desktop Windows 11 · Multi-monitor & Auto-hide saat Fullscreen',
+        styleLabel: 'Gaya Island (6)',
+        waveLabel: 'Waveform (6)',
+        togglePlay: 'Putar',
+        togglePause: 'Jeda',
+        highlights: [
+          'Lirik tersinkron tampil langsung di bar melayang',
+          'Scroll mouse di atas Island untuk atur volume cepat',
+          'Bebas geser ke monitor mana saja & auto-hide saat main game',
+        ],
+      },
+      dsp: {
+        karaokeLabel: '2-Stage Karaoke Engine',
+        stage1Label: 'Tahap 1 · Potong Vokal Instan',
+        stage1Desc: 'Pemrosesan L-R real-time tanpa jeda langsung di saluran audio aktif.',
+        stage2Label: 'Tahap 2 · Auto Instrumental YouTube',
+        stage2Desc: 'Otomatis mencari & menyinkronkan versi instrumental resmi jika tersedia.',
+        speedLabel: 'Kecepatan & Slowed Reverb',
+        pitchLock: 'Pitch Lock',
+        reverbLabel: 'Ruang Reverb',
+        eqLabel: '5-Band Equalizer',
+        resetBtn: 'Reset DSP',
+      },
+      lyrics: {
+        romajiToggleOn: 'Easy Lyrics: Romaji Aktif',
+        romajiToggleOff: 'Tampilkan Romaji (Easy Lyrics)',
+        offsetLabel: 'Sinkronisasi Offset',
+        importNote: 'Dukung LRCLIB otomatis & impor file .lrc manual',
+        tracks: [
+          {
+            id: 'jp',
+            langTag: 'JP -> Romaji',
+            title: 'Yoru ni Kakeru',
+            artist: 'YOASOBI',
+            lines: [
+              { orig: '沈むように溶けてゆくように', romaji: 'Shizumu you ni tokete yuku you ni' },
+              { orig: '二人だけの空が広がる夜に', romaji: 'Futari dake no sora ga hirogaru yoru ni', active: true },
+              { orig: '「さよなら」だけだった', romaji: '"Sayonara" dake datta' },
+            ],
+          },
+          {
+            id: 'kr',
+            langTag: 'KR -> Romaji',
+            title: 'Ditto',
+            artist: 'NewJeans',
+            lines: [
+              { orig: '훌쩍 커버렸어 함께한 기억처럼', romaji: 'Huljjeok keobeoryeosseo hamkkehan gieokcheoreom' },
+              { orig: '널 보는 내 마음은 어느새 여름 지나 가을', romaji: 'Neol boneun nae maeumeun eoneusae yeoreum jina gaeul', active: true },
+              { orig: '기다렸지 all this time', romaji: 'Gidaryeotji all this time' },
+            ],
+          },
+        ],
+      },
+    },
+    themes: {
+      heading: 'Enam palet bawaan, ruang dengar sesuai mood.',
+      lead: 'Ubah mode Gelap atau Terang dan ganti karakter warna di seluruh antarmuka Kleio — dari sidebar perpustakaan sampai bar pemutar bawah.',
+      darkLabel: 'Gelap',
+      lightLabel: 'Terang',
+      sidebarPlaying: 'Sedang Diputar',
+      sidebarLibrary: 'Perpustakaan',
+      sidebarPlaylists: 'Playlist',
+      sidebarSettings: 'Pengaturan',
+      nowPlayingTag: 'SEDANG DIPUTAR · LIRIK TERSINKRON',
+      upNextLabel: 'Berikutnya di antrean',
+      items: [
+        {
+          id: 'plum',
+          name: 'Plum',
+          note: 'Velvet plum hangat khas Kleio',
+          accent: '#A33556',
+          accentSoft: '#F2A8BC',
+          darkBg: '#110B10',
+          darkSurface: '#1B1219',
+          lightBg: '#FAF4F6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'graphite',
+          name: 'Graphite',
+          note: 'Monokrom studio netral',
+          accent: '#7A7A86',
+          accentSoft: '#D1D1DC',
+          darkBg: '#101014',
+          darkSurface: '#191920',
+          lightBg: '#F4F4F6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'ocean',
+          name: 'Ocean',
+          note: 'Biru laut tenang fokus kerja',
+          accent: '#2A78A8',
+          accentSoft: '#89CDF2',
+          darkBg: '#0A1017',
+          darkSurface: '#121B26',
+          lightBg: '#F2F7FB',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'forest',
+          name: 'Forest',
+          note: 'Hijau pinus lembut untuk sesi panjang',
+          accent: '#2D8A66',
+          accentSoft: '#8CDCB8',
+          darkBg: '#0A130F',
+          darkSurface: '#12201A',
+          lightBg: '#F2FAF6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'amber',
+          name: 'Amber',
+          note: 'Nuansa analog vinyl senja',
+          accent: '#B8762C',
+          accentSoft: '#F2C78E',
+          darkBg: '#14100B',
+          darkSurface: '#201911',
+          lightBg: '#FBF7F1',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'obsidian',
+          name: 'Obsidian',
+          note: 'OLED kontras tinggi hemat layar',
+          accent: '#854D8E',
+          accentSoft: '#D7A8E0',
+          darkBg: '#060608',
+          darkSurface: '#101014',
+          lightBg: '#F6F4F8',
+          lightSurface: '#FFFFFF',
+        },
+      ],
+    },
+    downloadBand: {
+      heading: 'Unduh Kleio untuk Windows.',
+      lead: 'Pilih installer NSIS (.exe) langsung atau pasang sekali perintah lewat PowerShell — semua dependensi audio sudah terpasang di dalam.',
+      winTitle: 'Windows 10 & 11 (64-bit)',
+      winSub: 'Installer NSIS (.exe) · yt-dlp & deno bundled · Auto-update SHA-256',
+      downloadBtn: 'Unduh Installer Windows',
+      releaseNotes: 'Lihat rilis & changelog di GitHub',
+      terminalTitle: 'Instal via Terminal (PowerShell)',
+      terminalLead:
+        'Ingin lebih cepat tanpa buka browser? Tempel perintah berikut di Windows PowerShell:',
+      terminalPoints: [
+        'Otomatis mengambil rilis Windows x64 terbaru dari GitHub Releases',
+        'yt-dlp & deno sudah ter-bundle — tidak perlu install Python atau ffmpeg manual',
+        'Bebas pilih: installer .exe biasa atau perintah PowerShell 1 baris',
+      ],
+      copyBtn: 'Salin perintah',
+      copiedBtn: 'Perintah tersalin',
+      smartScreenTitle: 'Catatan Windows SmartScreen',
+      smartScreenBody:
+        'Karena Kleio adalah proyek indie gratis tanpa sertifikat berbayar, Windows SmartScreen bisa tampil saat pemasangan pertama:',
+      smartScreenSteps: [
+        'Klik "More info" (Info selengkapnya) pada dialog SmartScreen.',
+        'Pastikan file berasal dari GitHub Releases resmi Kleireez/Kleio.',
+        'Klik "Run anyway" (Tetap jalankan) untuk menyelesaikan instalasi.',
+      ],
+    },
+    faq: {
+      heading: 'Pertanyaan yang sering ditanyakan.',
+      lead: 'Hal penting seputar instalasi, PowerShell, SmartScreen, format audio, dan kompatibilitas Windows.',
+      items: [
+        {
+          q: 'Apakah Kleio benar-benar gratis dan tanpa iklan?',
+          a: 'Ya. Kleio gratis digunakan tanpa langganan dan tanpa iklan. Semua rilis resmi tersedia langsung di GitHub Releases.',
+        },
+        {
+          q: 'Apakah bisa diinstal lewat terminal atau tetap butuh install yt-dlp manual?',
+          a: 'Bisa keduanya! Kamu bisa instal lewat installer .exe biasa atau jalankan satu baris PowerShell: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. yt-dlp dan deno sudah ikut terpasang otomatis tanpa setup Python atau ffmpeg.',
+        },
+        {
+          q: 'Apakah impor playlist Spotify butuh Spotify Premium atau API key?',
+          a: 'Tidak. Tempel tautan playlist Spotify publik atau impor file CSV dari Exportify, lalu rapikan hasilnya lewat Match Fixer dengan pratinjau audio 10 detik.',
+        },
+        {
+          q: 'Kenapa Windows SmartScreen muncul saat membuka installer?',
+          a: 'Kleio belum menggunakan sertifikat code-signing berbayar. Selama diunduh dari GitHub Releases Kleireez/Kleio, pilih "More info" lalu "Run anyway". Auto-update di dalam aplikasi juga memverifikasi hash SHA-256.',
+        },
+        {
+          q: 'Bisakah memutar file FLAC lokal dan mendengarkan offline?',
+          a: 'Bisa. Kleio memindai folder lokal berformat MP3, FLAC, M4A, OGG, WAV, dan OPUS, serta menyediakan fitur Save Offline.',
+        },
+        {
+          q: 'Apakah tersedia untuk macOS atau Linux?',
+          a: 'Saat ini Kleio berfokus penuh pada pengalaman native Windows 10 dan Windows 11 (64-bit) termasuk SMTC, kontrol Taskbar, dan Dynamic Island multi-monitor.',
+        },
+      ],
+    },
+    finale: {
+      heading: 'Siap pindah ke pemutar yang lebih tenang?',
+      subtitle: 'Pasang Kleio sekali klik di Windows 10/11 — gratis selamanya, lokal-first, dan langsung jalan tanpa setup terminal.',
+      downloadBtn: 'Unduh Kleio untuk Windows',
+      changelogBtn: 'Changelog di GitHub',
+      badges: ['Gratis & Tanpa Iklan', 'Zero CLI Setup', 'Auto-Update SHA-256', 'Lokal-First Privacy'],
+    },
+    footer: {
+      tagline: 'Pemutar musik desktop native untuk Windows 10 & 11. Dibangun dengan Tauri v2 & Rust.',
+      platform: 'Windows 10 / 11 (64-bit) · Gratis',
+      github: 'GitHub',
+      releases: 'Rilis & Changelog',
+      issues: 'Laporkan Bug',
+    },
+  },
+  en: {
+    nav: {
+      features: 'Features',
+      posters: 'Posters & Cards',
+      workbench: 'Studio & Island',
+      themes: 'Themes',
+      download: 'Download',
+      faq: 'FAQ',
+      downloadCta: 'Download',
+    },
+    hero: {
+      brandTitle: 'Kleio',
+      tagline: 'Native music player for Windows.',
+      downloadCta: 'Download for Windows',
+      changelogCta: 'Changelog',
+      sourceCta: 'Source',
+      terminalLabel: 'Or install via PowerShell:',
+      copyLabel: 'Copy',
+      copiedLabel: 'Copied',
+      metaLine: 'Windows 10/11 (64-bit) · Free, ad-free, yt-dlp & deno bundled.',
+    },
+    featurePreviews: {
+      heading: 'See every feature in motion.',
+      lead: 'More than bullet points — click each live mini-preview below to try how Kleio actually feels on desktop.',
+      dualDeck: {
+        title: 'Streaming & Dual-Deck Gapless',
+        body: 'Stream YouTube, YouTube Music, and HD Catalogs (Deezer & iTunes) with seamless gapless transitions, 0–12s Crossfade, and Auto-Radio.',
+        deckALabel: 'DECK A',
+        deckBLabel: 'DECK B',
+        playingBadge: 'Playing',
+        queuedBadge: 'Ready to Crossfade',
+        crossfadeBtn: 'Simulate Crossfade',
+        crossfadeNote: '6s Crossfade · Auto-Radio On',
+      },
+      searchImport: {
+        title: 'Playlist Import & Instant Ctrl+K',
+        body: 'Bring public Spotify playlists or Exportify CSV without API keys, verify tracks with the 10-second Match Fixer, and search your library in milliseconds via SQLite FTS5.',
+        placeholder: 'Search tracks, artists, or Spotify playlists...',
+        speedBadge: 'FTS5 · 1.4 ms',
+        tabs: [
+          { id: 'all', label: 'All' },
+          { id: 'spotify', label: 'Spotify Import' },
+          { id: 'local', label: 'Local FLAC' },
+        ],
+        fixMatchBadge: '10s Match Fixer',
+      },
+      localVault: {
+        title: 'Lossless Local Files & Offline Vault',
+        body: 'Scan local MP3, FLAC, M4A, OGG, WAV, and OPUS folders or save streams offline — complete with Sleep Timer & Volume Normalization.',
+        sleepLabel: 'Sleep Timer',
+        normLabel: 'Volume Normalization',
+        offlineReady: 'Offline Ready',
+      },
+      discordRpc: {
+        title: 'Discord Rich Presence & Streak',
+        body: 'Show live tracks, album artwork, and progress on your Discord profile, paired with daily Listening Streaks, monthly lives, and milestone badges.',
+        statusHeader: 'LISTENING TO KLEIO',
+        activityPrefix: 'by',
+        streakPickLabel: 'Preview streak badge:',
+      },
+      win11: {
+        title: 'Native Windows 11 & 67 MB Light',
+        body: 'Built with Tauri v2 + Rust (not Electron). Deep integration with SMTC Quick Settings, Taskbar thumbnail controls & progress bar, Global Media Keys, and System Tray.',
+        quickSettingsLabel: 'Windows 11 Quick Settings (SMTC)',
+        taskbarLabel: 'Taskbar Preview',
+        footprintNote: '67 MB Installer · Tauri v2 + Rust',
+      },
+      lyricCard: {
+        title: 'Synced Lyrics & Lyric Card Export',
+        body: 'Automatic LRCLIB synced lyrics plus local .lrc support, complete with a high-resolution PNG Lyric Card poster generator.',
+        switchStyleBtn: 'Switch Poster Style',
+        exportBadge: 'Export HD PNG',
+      },
+    },
+    posters: {
+      heading: 'Shareable Recap Posters & Lyric Cards.',
+      lead: 'Turn your last 30 days of listening into a scrapbook or editorial Recap Poster, and export favorite lyric snippets across 7 high-resolution Lyric Card themes directly inside Kleio.',
+      recapTab: 'Recap Posters (2)',
+      lyricTab: 'Lyric Cards (7)',
+      exportBadge: 'HD PNG Export · Built into Kleio',
+      pickStyleHint: 'Click any style to inspect full preview',
+      recapHighlights: [
+        'Automatically compiles listening minutes, play counts, artists, Top 5 tracks, Top 3 artists, and Streak badge',
+        'Two built-in layouts: Scrapbook paper collage and clean Minimal Editorial',
+        'Zero external editors — export crisp PNGs ready for Stories, Discord, or chats',
+      ],
+      lyricHighlights: [
+        'Pick any lines from your current track and render a share-ready Lyric Card in seconds',
+        '7 visual themes: Aurora Dark, Aurora Light, Scrapbook Polaroid, Custom Photo, Ambient Gradient, Minimal Dark, & Minimal Light',
+        'Supports custom background photos with crisp legibility and clean Kleio framing',
+      ],
+      recapItems: [
+        {
+          id: 'recap-scrapbook',
+          name: 'Scrapbook Collage',
+          desc: 'Torn notebook collage, numbered 1–5 cover tags, and brush-stroke artist bars.',
+          src: '/assets/posters/recap-scrapbook.jpg',
+        },
+        {
+          id: 'recap-minimal',
+          name: 'Minimal Editorial',
+          desc: 'Clean dark typographic sheet with Top Tracks, play counts, and Top Artists.',
+          src: '/assets/posters/recap-minimal.jpg',
+        },
+      ],
+      lyricItems: [
+        {
+          id: 'lyric-aurora-dark',
+          name: 'Aurora Dark',
+          desc: 'Luminous liquid aurora waves framing a dark frosted glass card & circular cover.',
+          src: '/assets/posters/lyric-aurora-dark.jpg',
+        },
+        {
+          id: 'lyric-aurora-light',
+          name: 'Aurora Light',
+          desc: 'Soft pastel daylight aurora ribbons paired with a bright frosted card.',
+          src: '/assets/posters/lyric-aurora-light.jpg',
+        },
+        {
+          id: 'lyric-scrapbook',
+          name: 'Scrapbook Polaroid',
+          desc: 'Taped polaroid cover, torn paper notes, highlighted lyric strips, & barcode.',
+          src: '/assets/posters/lyric-scrapbook.jpg',
+        },
+        {
+          id: 'lyric-photo',
+          name: 'Custom Photo Backdrop',
+          desc: 'Use a custom bokeh/photo backdrop with bottom scrim for crisp glowing lyrics.',
+          src: '/assets/posters/lyric-photo.jpg',
+        },
+        {
+          id: 'lyric-gradient',
+          name: 'Ambient Gradient',
+          desc: 'Soft atmospheric gradient pulled cleanly from the album palette.',
+          src: '/assets/posters/lyric-gradient.jpg',
+        },
+        {
+          id: 'lyric-dark',
+          name: 'Minimal Dark',
+          desc: 'Clean obsidian card focused purely on bold, high-contrast lyrics.',
+          src: '/assets/posters/lyric-dark.jpg',
+        },
+        {
+          id: 'lyric-light',
+          name: 'Minimal Light',
+          desc: 'Warm blush-ivory minimalist card with crisp dark typography.',
+          src: '/assets/posters/lyric-light.jpg',
+        },
+      ],
+    },
+    workbench: {
+      heading: 'Test the audio & Island studio right here.',
+      lead: 'Explore Kleio’s three interactive workspaces — from the floating Windows Dynamic Island to Karaoke DSP and automatic lyric romanization.',
+      tabs: {
+        island: 'Dynamic Island 6×6',
+        dsp: 'Karaoke & Audio DSP',
+        lyrics: 'Easy Lyrics & Sync',
+      },
+      island: {
+        desktopCaption: 'Windows 11 Desktop Simulation · Multi-monitor & Fullscreen Auto-hide',
+        styleLabel: 'Island Style (6)',
+        waveLabel: 'Waveform (6)',
+        togglePlay: 'Play',
+        togglePause: 'Pause',
+        highlights: [
+          'Real-time synced lyrics right inside the floating bar',
+          'Scroll directly over the Island for quick volume control',
+          'Drag across monitors & auto-hide during fullscreen games',
+        ],
+      },
+      dsp: {
+        karaokeLabel: '2-Stage Karaoke Engine',
+        stage1Label: 'Stage 1 · Instant Vocal Cut',
+        stage1Desc: 'Zero-latency L-R center cancellation directly on the live audio bus.',
+        stage2Label: 'Stage 2 · Auto YouTube Instrumental',
+        stage2Desc: 'Automatically locates & syncs official instrumental tracks when available.',
+        speedLabel: 'Speed & Slowed Reverb',
+        pitchLock: 'Pitch Lock',
+        reverbLabel: 'Reverb Space',
+        eqLabel: '5-Band Equalizer',
+        resetBtn: 'Reset DSP',
+      },
+      lyrics: {
+        romajiToggleOn: 'Easy Lyrics: Romaji Active',
+        romajiToggleOff: 'Show Romaji (Easy Lyrics)',
+        offsetLabel: 'Sync Offset',
+        importNote: 'Supports automatic LRCLIB & manual .lrc import',
+        tracks: [
+          {
+            id: 'jp',
+            langTag: 'JP -> Romaji',
+            title: 'Yoru ni Kakeru',
+            artist: 'YOASOBI',
+            lines: [
+              { orig: '沈むように溶けてゆくように', romaji: 'Shizumu you ni tokete yuku you ni' },
+              { orig: '二人だけの空が広がる夜に', romaji: 'Futari dake no sora ga hirogaru yoru ni', active: true },
+              { orig: '「さよなら」だけだった', romaji: '"Sayonara" dake datta' },
+            ],
+          },
+          {
+            id: 'kr',
+            langTag: 'KR -> Romaji',
+            title: 'Ditto',
+            artist: 'NewJeans',
+            lines: [
+              { orig: '훌쩍 커버렸어 함께한 기억처럼', romaji: 'Huljjeok keobeoryeosseo hamkkehan gieokcheoreom' },
+              { orig: '널 보는 내 마음은 어느새 여름 지나 가을', romaji: 'Neol boneun nae maeumeun eoneusae yeoreum jina gaeul', active: true },
+              { orig: '기다렸지 all this time', romaji: 'Gidaryeotji all this time' },
+            ],
+          },
+        ],
+      },
+    },
+    themes: {
+      heading: 'Six built-in palettes, tuned to your mood.',
+      lead: 'Switch between Dark and Light modes and transform the entire Kleio window — from library sidebar to synced lyrics and player dock.',
+      darkLabel: 'Dark',
+      lightLabel: 'Light',
+      sidebarPlaying: 'Now Playing',
+      sidebarLibrary: 'Library',
+      sidebarPlaylists: 'Playlists',
+      sidebarSettings: 'Settings',
+      nowPlayingTag: 'NOW PLAYING · SYNCED LYRICS',
+      upNextLabel: 'Up next in queue',
+      items: [
+        {
+          id: 'plum',
+          name: 'Plum',
+          note: 'Kleio’s signature warm velvet plum',
+          accent: '#A33556',
+          accentSoft: '#F2A8BC',
+          darkBg: '#110B10',
+          darkSurface: '#1B1219',
+          lightBg: '#FAF4F6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'graphite',
+          name: 'Graphite',
+          note: 'Neutral monochrome studio focus',
+          accent: '#7A7A86',
+          accentSoft: '#D1D1DC',
+          darkBg: '#101014',
+          darkSurface: '#191920',
+          lightBg: '#F4F4F6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'ocean',
+          name: 'Ocean',
+          note: 'Calm deep-water focus palette',
+          accent: '#2A78A8',
+          accentSoft: '#89CDF2',
+          darkBg: '#0A1017',
+          darkSurface: '#121B26',
+          lightBg: '#F2F7FB',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'forest',
+          name: 'Forest',
+          note: 'Soft pine green for long sessions',
+          accent: '#2D8A66',
+          accentSoft: '#8CDCB8',
+          darkBg: '#0A130F',
+          darkSurface: '#12201A',
+          lightBg: '#F2FAF6',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'amber',
+          name: 'Amber',
+          note: 'Warm analog sunset vinyl glow',
+          accent: '#B8762C',
+          accentSoft: '#F2C78E',
+          darkBg: '#14100B',
+          darkSurface: '#201911',
+          lightBg: '#FBF7F1',
+          lightSurface: '#FFFFFF',
+        },
+        {
+          id: 'obsidian',
+          name: 'Obsidian',
+          note: 'High-contrast OLED midnight black',
+          accent: '#854D8E',
+          accentSoft: '#D7A8E0',
+          darkBg: '#060608',
+          darkSurface: '#101014',
+          lightBg: '#F6F4F8',
+          lightSurface: '#FFFFFF',
+        },
+      ],
+    },
+    downloadBand: {
+      heading: 'Download Kleio for Windows.',
+      lead: 'Grab the direct 64-bit NSIS (.exe) installer or install in one PowerShell line — every audio dependency comes bundled inside.',
+      winTitle: 'Windows 10 & 11 (64-bit)',
+      winSub: 'NSIS Installer (.exe) · yt-dlp & deno bundled · SHA-256 auto-updates',
+      downloadBtn: 'Download Windows Installer',
+      releaseNotes: 'View release & changelog on GitHub',
+      terminalTitle: 'Install via Terminal (PowerShell)',
+      terminalLead:
+        'Prefer the command line? Paste this one-liner directly into Windows PowerShell:',
+      terminalPoints: [
+        'Automatically pulls the latest official Windows x64 build from GitHub Releases',
+        'yt-dlp & deno are already bundled — no manual Python or ffmpeg setup',
+        'Your choice: classic .exe installer or 1-line PowerShell script',
+      ],
+      copyBtn: 'Copy command',
+      copiedBtn: 'Copied to clipboard',
+      smartScreenTitle: 'Windows SmartScreen Note',
+      smartScreenBody:
+        'Because Kleio is a free indie app without a paid signing certificate, Windows SmartScreen may appear on first install:',
+      smartScreenSteps: [
+        'Click "More info" on the SmartScreen prompt.',
+        'Verify the file comes from the official Kleireez/Kleio GitHub Releases.',
+        'Click "Run anyway" to complete setup.',
+      ],
+    },
+    faq: {
+      heading: 'Frequently asked questions.',
+      lead: 'Key details on installation, PowerShell, SmartScreen, audio formats, and Windows support.',
+      items: [
+        {
+          q: 'Is Kleio genuinely free and ad-free?',
+          a: 'Yes. Kleio is free to use with no subscriptions and no ads. All official builds are published directly on GitHub Releases.',
+        },
+        {
+          q: 'Can I install via terminal, and do I need to install yt-dlp myself?',
+          a: 'You can install either via the direct .exe installer or one PowerShell line: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. yt-dlp and deno are bundled automatically with zero Python or ffmpeg setup.',
+        },
+        {
+          q: 'Does Spotify playlist import need Spotify Premium or an API key?',
+          a: 'No. Paste any public Spotify playlist link or import an Exportify CSV file, then refine tracks using the 10-second Match Fixer preview.',
+        },
+        {
+          q: 'Why does Windows SmartScreen appear on first install?',
+          a: 'Kleio is an unsigned indie build without a paid code-signing certificate. When downloaded from Kleireez/Kleio GitHub Releases, click "More info" -> "Run anyway". In-app updates also verify SHA-256 hashes.',
+        },
+        {
+          q: 'Can I play local FLAC files and listen offline?',
+          a: 'Yes. Kleio scans local MP3, FLAC, M4A, OGG, WAV, and OPUS folders and includes Save Offline support.',
+        },
+        {
+          q: 'Is Kleio available for macOS or Linux?',
+          a: 'Right now Kleio focuses exclusively on native Windows 10 and Windows 11 (64-bit), including SMTC Quick Settings, Taskbar thumbnail controls, and multi-monitor Dynamic Island.',
+        },
+      ],
+    },
+    finale: {
+      heading: 'Ready for a calmer desktop music player?',
+      subtitle: 'Install Kleio in one click on Windows 10/11 — free forever, local-first, and ready to play with zero terminal setup.',
+      downloadBtn: 'Download Kleio for Windows',
+      changelogBtn: 'Changelog on GitHub',
+      badges: ['Free & Ad-Free', 'Zero CLI Setup', 'SHA-256 Auto-Update', 'Local-First Privacy'],
+    },
+    footer: {
+      tagline: 'Native desktop music player for Windows 10 & 11. Built with Tauri v2 & Rust.',
+      platform: 'Windows 10 / 11 (64-bit) · Free',
+      github: 'GitHub',
+      releases: 'Releases & Changelog',
+      issues: 'Report an Issue',
+    },
+  },
+}
