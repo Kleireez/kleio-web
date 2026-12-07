@@ -118,10 +118,10 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
         </Reveal>
 
         {/* Alternating 7/5, 5/7, 7/5 Light Cards Housing Crisp Dark App Mini-Previews */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* 1. Dual-Deck Gapless Streaming Preview (7 cols) */}
-          <Reveal delay={40} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={40} className="min-w-0 lg:col-span-7">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
@@ -142,8 +142,8 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
               </div>
 
               {/* Dark Mini App Preview Canvas */}
-              <div className="mt-6 rounded-2xl bg-[#131018] p-4 text-[#FAF6F3] shadow-[0_14px_34px_-12px_rgba(22,17,26,0.22)] sm:p-5">
-                <div className="grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 rounded-2xl bg-[#131018] p-3.5 text-[#FAF6F3] shadow-[0_14px_34px_-12px_rgba(22,17,26,0.22)] sm:p-5">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {/* Deck A */}
                   <div
                     className={`rounded-2xl p-4 transition-all duration-300 ${
@@ -237,7 +237,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                   </div>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between rounded-xl bg-white/[0.05] px-3.5 py-2 font-mono text-[11px] text-[#ABA1B0]">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/[0.05] px-3.5 py-2 font-mono text-[11px] text-[#ABA1B0]">
                   <span className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F2A8BC]" />
                     {t.dualDeck.crossfadeNote}
@@ -251,8 +251,8 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
           </Reveal>
 
           {/* 2. Ctrl+K Command Palette & Spotify Import Preview (5 cols) */}
-          <Reveal delay={90} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={90} className="min-w-0 lg:col-span-5">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
                   {t.searchImport.title}
@@ -261,9 +261,9 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
               </div>
 
               {/* Interactive Ctrl+K Mini Palette */}
-              <div className="mt-6 rounded-2xl bg-[#131018] p-3.5 text-[#FAF6F3] shadow-[0_14px_34px_-12px_rgba(22,17,26,0.22)]">
-                <div className="flex items-center justify-between gap-2 rounded-xl bg-[#1E1926] px-3 py-2">
-                  <div className="flex min-w-0 items-center gap-2 text-xs text-[#ABA1B0]">
+              <div className="mt-6 min-w-0 rounded-2xl bg-[#131018] p-3.5 text-[#FAF6F3] shadow-[0_14px_34px_-12px_rgba(22,17,26,0.22)]">
+                <div className="flex min-w-0 items-center justify-between gap-2 rounded-xl bg-[#1E1926] px-3 py-2">
+                  <div className="flex min-w-0 flex-1 items-center gap-2 text-xs text-[#ABA1B0]">
                     <Search className="h-3.5 w-3.5 shrink-0 text-[#F2A8BC]" />
                     <span className="truncate">{t.searchImport.placeholder}</span>
                   </div>
@@ -272,7 +272,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                   </span>
                 </div>
 
-                <div className="mt-2.5 flex items-center justify-between gap-2">
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1">
                     {t.searchImport.tabs.map((tab) => (
                       <button
@@ -325,8 +325,8 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
           </Reveal>
 
           {/* 3. Discord Rich Presence & Listening Streak Preview (5 cols) */}
-          <Reveal delay={50} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={50} className="min-w-0 lg:col-span-5">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
                   {t.discordRpc.title}
@@ -406,8 +406,8 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
           </Reveal>
 
           {/* 4. Lossless Local Files & Offline Vault Preview (7 cols) */}
-          <Reveal delay={100} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={100} className="min-w-0 lg:col-span-7">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
                   {t.localVault.title}
@@ -485,10 +485,10 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
           </Reveal>
 
           {/* 5. Native Windows 11 SMTC & Taskbar Preview (7 cols) */}
-          <Reveal delay={60} className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={60} className="min-w-0 lg:col-span-7">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="max-w-lg">
+                <div className="min-w-0 max-w-lg">
                   <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
                     {t.win11.title}
                   </h3>
@@ -500,7 +500,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                 </span>
               </div>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {/* SMTC Quick Settings Flyout */}
                 <div className="rounded-2xl bg-[#16151D] p-4 text-[#FAF6F3] shadow-[0_14px_30px_-12px_rgba(22,17,26,0.22)]">
                   <p className="font-mono text-[10px] text-[#ABA1B0]">{t.win11.quickSettingsLabel}</p>
@@ -583,8 +583,8 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
           </Reveal>
 
           {/* 6. Synced Lyrics & Exportable Lyric Card Preview (5 cols) */}
-          <Reveal delay={110} className="lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-deck p-6 sm:p-8">
+          <Reveal delay={110} className="min-w-0 lg:col-span-5">
+            <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-deck p-5 sm:p-8">
               <div>
                 <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-ivory sm:text-2xl">
                   {t.lyricCard.title}

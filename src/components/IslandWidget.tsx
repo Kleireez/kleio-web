@@ -408,8 +408,8 @@ export function IslandWidget({
   return (
     <div
       style={housingStyle}
-      className={`relative inline-flex items-center justify-between gap-3.5 transition-all duration-200 ${shapeClass} ${
-        compact ? 'w-full max-w-[400px] px-3.5 py-2' : 'w-full max-w-[440px] px-4 py-2.5'
+      className={`relative inline-flex min-w-0 items-center justify-between gap-2.5 transition-all duration-200 sm:gap-3.5 ${shapeClass} ${
+        compact ? 'w-full max-w-[400px] px-3 py-2 sm:px-3.5' : 'w-full max-w-[440px] px-3 py-2.5 sm:px-4'
       } ${isNotch ? 'pt-2 pb-2.5' : ''}`}
     >
       {/* Iconic MacBook Pro Concave Outer Corner Ears — ONLY for Mac Notch (exact SVG from Kleio DynamicIsland.tsx!) */}
@@ -436,7 +436,7 @@ export function IslandWidget({
         </>
       )}
 
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
         <div
           className={`relative flex shrink-0 items-center justify-center overflow-hidden ${
             isVinyl

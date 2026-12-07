@@ -92,12 +92,12 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
 
         {/* Full-Width Interactive Console Stage */}
         <Reveal delay={80} className="mt-10">
-          <div className="rounded-3xl bg-deck p-5 sm:p-8 lg:p-10">
+          <div className="rounded-3xl bg-deck p-4 sm:p-8 lg:p-10">
             {/* TAB 1: DYNAMIC ISLAND 6x6 LIGHT DESKTOP SIMULATOR */}
             {activeTab === 'island' && (
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                 {/* Light Simulated Windows 11 Desktop Stage (7 cols) */}
-                <div className="lg:col-span-7">
+                <div className="min-w-0 lg:col-span-7">
                   <div
                     className={`relative flex min-h-[290px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-black/[0.08] bg-white pb-5 shadow-[0_18px_48px_-16px_rgba(22,17,26,0.12)] sm:min-h-[330px] ${
                       styleId === 'top-notch' || styleId === 'mac-notch' ? 'pt-0' : 'pt-6'
@@ -129,15 +129,15 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
                       </div>
                     </div>
 
-                    <div className="mt-8 w-full px-5">
-                      <div className="flex w-full items-center justify-between rounded-xl border border-black/[0.06] bg-white/85 px-4 py-2.5 shadow-xs backdrop-blur-md">
-                        <span className="font-mono text-[11px] text-mist">
+                    <div className="mt-8 w-full px-3 sm:px-5">
+                      <div className="flex w-full flex-wrap items-center justify-between gap-2.5 rounded-xl border border-black/[0.06] bg-white/85 px-3.5 py-2.5 shadow-xs backdrop-blur-md sm:px-4">
+                        <span className="min-w-0 flex-1 font-mono text-[11px] text-mist">
                           {t.island.desktopCaption}
                         </span>
                         <button
                           type="button"
                           onClick={() => setIslandPlaying((p) => !p)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-ivory px-3 py-1 text-xs font-semibold text-white transition hover:bg-berry cursor-pointer"
+                          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-ivory px-3 py-1 text-xs font-semibold text-white transition hover:bg-berry cursor-pointer"
                         >
                           {islandPlaying ? (
                             <>
@@ -157,7 +157,7 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
                 </div>
 
                 {/* Light-Mode Controls & Specs (5 cols) */}
-                <div className="space-y-6 lg:col-span-5">
+                <div className="min-w-0 space-y-6 lg:col-span-5">
                   <div>
                     <p className="font-mono text-xs text-mist">{t.island.styleLabel}</p>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -214,8 +214,8 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
 
             {/* TAB 2: 2-STAGE KARAOKE + SLOWED & REVERB + 5-BAND EQ */}
             {activeTab === 'dsp' && (
-              <div className="grid gap-8 lg:grid-cols-12">
-                <div className="space-y-6 lg:col-span-6">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="min-w-0 space-y-6 lg:col-span-6">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-berry">
@@ -324,19 +324,19 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
                 </div>
 
                 {/* Right: Interactive 5-Band Equalizer (Dark Studio Rack) */}
-                <div className="flex flex-col justify-between rounded-2xl bg-[#131018] p-5 text-[#FAF6F3] shadow-[0_18px_45px_-16px_rgba(22,17,26,0.25)] sm:p-6 lg:col-span-6">
-                  <div className="flex items-center justify-between">
+                <div className="flex min-w-0 flex-col justify-between rounded-2xl bg-[#131018] p-4 text-[#FAF6F3] shadow-[0_18px_45px_-16px_rgba(22,17,26,0.25)] sm:p-6 lg:col-span-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs text-[#FAF6F3]">{t.dsp.eqLabel}</span>
                     <span className="rounded-lg bg-white/[0.08] px-3 py-1 font-mono text-[11px] text-[#F2A8BC]">
                       WebAudio · 32-bit Float
                     </span>
                   </div>
 
-                  <div className="mt-6 grid grid-cols-5 gap-3 sm:gap-5">
+                  <div className="mt-6 grid grid-cols-5 gap-2 sm:gap-5">
                     {eqBands.map((db, i) => {
                       const heightPct = ((db + 12) / 24) * 100
                       return (
-                        <div key={EQ_LABELS[i]} className="flex flex-col items-center">
+                        <div key={EQ_LABELS[i]} className="flex min-w-0 flex-col items-center">
                           <span className="font-mono text-[11px] text-[#FAF6F3]">
                             {db > 0 ? `+${db.toFixed(1)}` : db.toFixed(1)}
                           </span>
@@ -367,8 +367,8 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
 
             {/* TAB 3: EASY LYRICS & SYNC STUDIO */}
             {activeTab === 'lyrics' && (
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-                <div className="space-y-5 lg:col-span-5">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="min-w-0 space-y-5 lg:col-span-5">
                   <div className="flex flex-wrap gap-2">
                     {t.lyrics.tracks.map((track, idx) => (
                       <button
@@ -430,7 +430,7 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
                 </div>
 
                 {/* Live Synced Lyrics Dark Stage (7 cols) */}
-                <div className="rounded-2xl bg-[#131018] p-6 text-[#FAF6F3] shadow-[0_18px_45px_-16px_rgba(22,17,26,0.25)] sm:p-8 lg:col-span-7">
+                <div className="min-w-0 rounded-2xl bg-[#131018] p-5 text-[#FAF6F3] shadow-[0_18px_45px_-16px_rgba(22,17,26,0.25)] sm:p-8 lg:col-span-7">
                   <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
                     <div>
                       <p className="font-display text-base font-semibold text-[#FAF6F3]">

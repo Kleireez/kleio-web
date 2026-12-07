@@ -60,9 +60,9 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Primary Windows Download Card (4 cols) */}
-            <Reveal delay={60} className="lg:col-span-4">
+            <Reveal delay={60} className="min-w-0 lg:col-span-4">
               <div className="flex h-full flex-col justify-between rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.09)] sm:p-8">
                 <div>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-deck text-ivory">
@@ -98,7 +98,7 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
             </Reveal>
 
             {/* PowerShell 1-Line Terminal Installer Card (4 cols) */}
-            <Reveal delay={100} className="lg:col-span-4">
+            <Reveal delay={100} className="min-w-0 lg:col-span-4">
               <div className="flex h-full flex-col justify-between rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.08)] sm:p-8">
                 <div>
                   <div className="flex items-center gap-2 text-berry">
@@ -149,7 +149,7 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
             </Reveal>
 
             {/* Windows SmartScreen Guide (4 cols) */}
-            <Reveal delay={140} className="lg:col-span-4">
+            <Reveal delay={140} className="min-w-0 lg:col-span-4">
               <div className="h-full rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.08)] sm:p-8">
                 <div className="flex items-center gap-2 text-berry">
                   <ShieldCheck className="h-4 w-4" />
@@ -179,15 +179,15 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
       {/* Calm Full-Width FAQ */}
       <section id="faq" className="w-full py-24 md:py-28">
         <div className="w-full px-5 sm:px-10 lg:px-16">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <Reveal className="min-w-0 lg:col-span-4">
               <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-ivory sm:text-4xl">
                 {faq.heading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-mist">{faq.lead}</p>
             </Reveal>
 
-            <div className="space-y-3 lg:col-span-8">
+            <div className="min-w-0 space-y-3 lg:col-span-8">
               {faq.items.map((item, idx) => {
                 const isOpen = openIndex === idx
                 return (

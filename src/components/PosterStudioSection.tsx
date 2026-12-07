@@ -86,10 +86,10 @@ export function PosterStudioSection({ t }: PosterStudioSectionProps) {
         {/* Interactive Tactile Poster Exhibition Deck */}
         <Reveal delay={80} className="mt-10">
           <div className="rounded-3xl bg-deck p-5 sm:p-8 lg:p-10">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
               {/* Left (5 cols): Featured Large Poster Stage with Subtle Stacked Backing Card */}
-              <div className="flex flex-col items-center lg:col-span-5">
-                <div className="relative mx-auto w-full max-w-[390px] pt-2 pb-3">
+              <div className="flex min-w-0 flex-col items-center overflow-hidden lg:col-span-5">
+                <div className="relative mx-auto w-full max-w-[390px] px-2 pt-2 pb-3 sm:px-0">
                   {/* Subtle rotated next-card silhouette behind main poster */}
                   <div
                     aria-hidden="true"
@@ -144,7 +144,7 @@ export function PosterStudioSection({ t }: PosterStudioSectionProps) {
               </div>
 
               {/* Right (7 cols): Interactive Real Thumbnail Picker + Style Description + Highlights */}
-              <div className="flex flex-col justify-between space-y-6 lg:col-span-7">
+              <div className="flex min-w-0 flex-col justify-between space-y-6 lg:col-span-7">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F8F4F7] px-3 py-1 font-mono text-xs font-medium text-berry">

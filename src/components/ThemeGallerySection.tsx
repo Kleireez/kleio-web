@@ -118,10 +118,10 @@ export function ThemeGallerySection({ t }: ThemeGallerySectionProps) {
             </div>
 
             {/* 3-Column App Interior: Sidebar | Now Playing & Lyrics | Up Next */}
-            <div className="grid gap-4 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
               {/* Mini Sidebar (3 cols) */}
               <div
-                className="flex flex-row gap-1.5 overflow-x-auto rounded-2xl p-3 lg:col-span-3 lg:flex-col"
+                className="flex min-w-0 flex-row gap-1.5 overflow-x-auto rounded-2xl p-3 lg:col-span-3 lg:flex-col"
                 style={{ backgroundColor: surfaceBg }}
               >
                 {[
@@ -146,7 +146,7 @@ export function ThemeGallerySection({ t }: ThemeGallerySectionProps) {
 
               {/* Center Now Playing + Synced Lyric Panel (6 cols) */}
               <div
-                className="flex flex-col justify-between rounded-2xl p-5 lg:col-span-6"
+                className="flex min-w-0 flex-col justify-between rounded-2xl p-4 sm:p-5 lg:col-span-6"
                 style={{ backgroundColor: surfaceBg }}
               >
                 <div>
@@ -238,7 +238,7 @@ export function ThemeGallerySection({ t }: ThemeGallerySectionProps) {
 
               {/* Right Up Next Queue (3 cols) */}
               <div
-                className="rounded-2xl p-4 lg:col-span-3"
+                className="min-w-0 rounded-2xl p-4 lg:col-span-3"
                 style={{ backgroundColor: surfaceBg }}
               >
                 <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.06em]" style={{ color: inkMuted }}>

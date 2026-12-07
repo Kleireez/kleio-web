@@ -39,7 +39,7 @@ export function Reveal({ children, delay = 0, className = '', y = 28 }: RevealPr
   return (
     <div
       ref={ref}
-      className={`reveal-block ${visible ? 'is-visible' : ''} ${className}`}
+      className={`reveal-block min-w-0 ${visible ? 'is-visible' : ''} ${className}`}
       style={{
         transitionDelay: `${delay}ms`,
         ['--reveal-y' as string]: `${y}px`,

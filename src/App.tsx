@@ -75,8 +75,8 @@ export default function App() {
       <main className="w-full">
         {/* BAND 1 — ROSEWOOD MIST DAYLIGHT HERO: DUAL PREVIEW LEFT (7 COLS) + FOCAL KLEIO RIGHT (5 COLS) */}
         <section className="relative w-full pt-28 pb-16 sm:pt-32 lg:flex lg:min-h-[86vh] lg:items-center lg:py-24">
-          <div className="w-full px-5 sm:px-10 lg:px-16">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
               {/* Right on Desktop (order-1 on mobile so h1 + CTA stay above the fold) */}
               <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
                 <h1 className="font-display text-[4.25rem] leading-[0.95] font-extrabold tracking-[-0.05em] text-ivory sm:text-[5.25rem] xl:text-[6.25rem]">
@@ -192,9 +192,9 @@ export default function App() {
         <section className="w-full py-20 md:py-28">
           <div className="w-full px-5 sm:px-10 lg:px-16">
             <Reveal>
-              <div className="relative overflow-hidden rounded-3xl bg-deck px-7 py-12 sm:px-12 sm:py-16">
-                <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-                  <div className="lg:col-span-8">
+              <div className="relative overflow-hidden rounded-3xl bg-deck px-6 py-10 sm:px-12 sm:py-16">
+                <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
+                  <div className="min-w-0 lg:col-span-8">
                     <div className="inline-flex items-center gap-2.5 rounded-lg bg-[#F8F4F7] px-3 py-1.5 font-mono text-xs font-medium text-berry shadow-xs">
                       <Disc3 className="h-3.5 w-3.5 vinyl-spin" />
                       <span>
@@ -230,7 +230,7 @@ export default function App() {
                   </div>
 
                   {/* Right: Soft Pearl-Blush Trust Card */}
-                  <div className="lg:col-span-4">
+                  <div className="min-w-0 lg:col-span-4">
                     <div className="rounded-2xl bg-[#F8F4F7] p-5 shadow-[0_12px_32px_-12px_rgba(27,19,30,0.08)]">
                       <div className="flex items-center gap-3">
                         <img
