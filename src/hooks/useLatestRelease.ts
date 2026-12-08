@@ -11,11 +11,11 @@ export interface ReleaseInfo {
 }
 
 const FALLBACK_RELEASE: ReleaseInfo = {
-  version: 'v0.6.1',
+  version: 'v0.7.0',
   downloadUrl: 'https://github.com/Kleireez/Kleio/releases/latest',
   changelogUrl: 'https://github.com/Kleireez/Kleio/releases',
   fileSizeLabel: '~67 MB',
-  assetName: 'Kleio_x64-setup.exe',
+  assetName: 'Kleio_0.7.0_x64-setup.exe',
   publishedDate: null,
   isLive: false,
 }
