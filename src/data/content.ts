@@ -211,7 +211,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       downloadCta: 'Unduh',
     },
     hero: {
-      brandTitle: 'Kleio',
+      brandTitle: 'Kleiyo',
       tagline: 'Pemutar musik desktop untuk Windows & Linux.',
       winTab: 'Windows',
       linuxTab: 'Linux',
@@ -228,7 +228,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     featurePreviews: {
       heading: 'Lihat langsung cara kerjanya.',
-      lead: 'Bukan sekadar daftar fitur — klik langsung setiap preview mini di bawah untuk merasakan pengalaman pemutar desktop Kleio.',
+      lead: 'Bukan sekadar daftar fitur — klik langsung setiap preview mini di bawah untuk merasakan pengalaman pemutar desktop Kleiyo.',
       dualDeck: {
         title: 'Streaming & Dual-Deck Gapless',
         body: 'Putar YouTube, YouTube Music, serta Katalog HD (Deezer & iTunes) dengan perpindahan antar-lagu tanpa jeda, Crossfade 0–12 detik, dan Auto-Radio.',
@@ -261,7 +261,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       discordRpc: {
         title: 'Discord Rich Presence & Streak',
         body: 'Tampilkan lagu yang sedang diputar lengkap dengan sampul album dan progres di profil Discord, plus Listening Streak harian dengan nyawa bulanan & lencana milestone.',
-        statusHeader: 'SEDANG MENDENGARKAN KLEIO',
+        statusHeader: 'SEDANG MENDENGARKAN KLEIYO',
         activityPrefix: 'oleh',
         streakPickLabel: 'Coba lencana streak:',
       },
@@ -281,10 +281,10 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     posters: {
       heading: 'Poster Recap & Kartu Lirik siap bagikan.',
-      lead: 'Rangkum statistik dengar 30 hari terakhir jadi Poster Recap bergaya scrapbook atau editorial, dan ekspor potongan lirik favorit dalam 7 tema Kartu Lirik resolusi tinggi langsung dari Kleio.',
+      lead: 'Rangkum statistik dengar 30 hari terakhir jadi Poster Recap bergaya scrapbook atau editorial, dan ekspor potongan lirik favorit dalam 7 tema Kartu Lirik resolusi tinggi langsung dari Kleiyo.',
       recapTab: 'Poster Recap (2)',
       lyricTab: 'Kartu Lirik (7)',
-      exportBadge: 'Ekspor PNG HD · Langsung dari Kleio',
+      exportBadge: 'Ekspor PNG HD · Langsung dari Kleiyo',
       pickStyleHint: 'Klik gaya untuk melihat preview penuh',
       recapHighlights: [
         'Otomatis merangkum total menit dengar, jumlah putar, artis, Top 5 lagu, Top 3 artis, & lencana Streak',
@@ -294,7 +294,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       lyricHighlights: [
         'Pilih baris lirik mana saja dari lagu yang sedang diputar lalu ubah jadi kartu poster instan',
         '7 gaya visual: Aurora Dark, Aurora Light, Scrapbook Polaroid, Foto Latar, Ambient Gradient, Minimal Dark, & Minimal Light',
-        'Mendukung latar foto kustom dan watermark Kleio rapi siap dibagikan',
+        'Mendukung latar foto kustom dan watermark Kleiyo rapi siap dibagikan',
       ],
       recapItems: [
         {
@@ -357,7 +357,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     workbench: {
       heading: 'Kendalikan audio & Island langsung dari sini.',
-      lead: 'Eksplorasi tiga ruang kerja utama Kleio — dari Dynamic Island melayang di desktop Windows sampai DSP Karaoke & romanisasi lirik otomatis.',
+      lead: 'Eksplorasi tiga ruang kerja utama Kleiyo — dari Dynamic Island melayang di desktop Windows sampai DSP Karaoke & romanisasi lirik otomatis.',
       tabs: {
         island: 'Dynamic Island 6×6',
         dsp: 'Karaoke & Audio DSP',
@@ -420,7 +420,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     themes: {
       heading: 'Enam palet bawaan, ruang dengar sesuai mood.',
-      lead: 'Ubah mode Gelap atau Terang dan ganti karakter warna di seluruh antarmuka Kleio — dari sidebar perpustakaan sampai bar pemutar bawah.',
+      lead: 'Ubah mode Gelap atau Terang dan ganti karakter warna di seluruh antarmuka Kleiyo — dari sidebar perpustakaan sampai bar pemutar bawah.',
       darkLabel: 'Gelap',
       lightLabel: 'Terang',
       sidebarPlaying: 'Sedang Diputar',
@@ -433,7 +433,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
         {
           id: 'plum',
           name: 'Plum',
-          note: 'Velvet plum hangat khas Kleio',
+          note: 'Velvet plum hangat khas Kleiyo',
           accent: '#A33556',
           accentSoft: '#F2A8BC',
           darkBg: '#110B10',
@@ -499,7 +499,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       ],
     },
     downloadBand: {
-      heading: 'Unduh Kleio untuk Windows & Linux.',
+      heading: 'Unduh Kleiyo untuk Windows & Linux.',
       lead: 'Tersedia installer langsung maupun skrip terminal 1 baris terverifikasi SHA-256 — semua dependensi audio sudah siap pakai.',
       winTitle: 'Windows 10 & 11 (64-bit)',
       winSub: 'Installer NSIS (.exe) · yt-dlp & deno bundled · Auto-update SHA-256',
@@ -516,7 +516,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       copiedBtn: 'Tersalin',
       smartScreenTitle: 'Keamanan & Windows SmartScreen',
       smartScreenBody:
-        'Karena Kleio adalah proyek indie gratis tanpa sertifikat berbayar, Windows SmartScreen bisa tampil saat pemasangan pertama di Windows:',
+        'Karena Kleiyo adalah proyek indie gratis tanpa sertifikat berbayar, Windows SmartScreen bisa tampil saat pemasangan pertama di Windows:',
       smartScreenSteps: [
         'Klik "More info" (Info selengkapnya) pada dialog SmartScreen.',
         'Pastikan file berasal dari GitHub Releases resmi Kleireez/Kleio.',
@@ -529,11 +529,11 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       lead: 'Hal penting seputar instalasi Windows & Linux, terminal, SmartScreen, dan format audio.',
       items: [
         {
-          q: 'Apakah Kleio benar-benar gratis dan tanpa iklan?',
-          a: 'Ya. Kleio gratis digunakan tanpa langganan dan tanpa iklan. Semua rilis resmi tersedia langsung di GitHub Releases.',
+          q: 'Apakah Kleiyo benar-benar gratis dan tanpa iklan?',
+          a: 'Ya. Kleiyo gratis digunakan tanpa langganan dan tanpa iklan. Semua rilis resmi tersedia langsung di GitHub Releases.',
         },
         {
-          q: 'Bagaimana cara instal Kleio lewat terminal di Windows dan Linux?',
+          q: 'Bagaimana cara instal Kleiyo lewat terminal di Windows dan Linux?',
           a: 'Di Windows PowerShell jalankan: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. Di Linux x86_64 jalankan: curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash (mendukung --method appimage atau deb). Keduanya otomatis memverifikasi SHA-256.',
         },
         {
@@ -542,11 +542,11 @@ export const CONTENT: Record<Locale, ContentBundle> = {
         },
         {
           q: 'Kenapa Windows SmartScreen muncul saat membuka installer?',
-          a: 'Kleio belum menggunakan sertifikat code-signing berbayar. Selama diunduh dari GitHub Releases Kleireez/Kleio, pilih "More info" lalu "Run anyway". Auto-update di dalam aplikasi juga memverifikasi hash SHA-256.',
+          a: 'Kleiyo belum menggunakan sertifikat code-signing berbayar. Selama diunduh dari GitHub Releases Kleireez/Kleio, pilih "More info" lalu "Run anyway". Auto-update di dalam aplikasi juga memverifikasi hash SHA-256.',
         },
         {
           q: 'Bisakah memutar file FLAC lokal dan mendengarkan offline?',
-          a: 'Bisa. Kleio memindai folder lokal berformat MP3, FLAC, M4A, OGG, WAV, dan OPUS, serta menyediakan fitur Save Offline.',
+          a: 'Bisa. Kleiyo memindai folder lokal berformat MP3, FLAC, M4A, OGG, WAV, dan OPUS, serta menyediakan fitur Save Offline.',
         },
         {
           q: 'Apakah tersedia untuk Linux dan macOS?',
@@ -556,8 +556,8 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     finale: {
       heading: 'Siap pindah ke pemutar yang lebih tenang?',
-      subtitle: 'Pasang Kleio di Windows 10/11 atau Linux x86_64 — gratis selamanya, lokal-first, bisa lewat installer maupun terminal 1 baris.',
-      downloadBtn: 'Unduh Kleio Sekarang',
+      subtitle: 'Pasang Kleiyo di Windows 10/11 atau Linux x86_64 — gratis selamanya, lokal-first, bisa lewat installer maupun terminal 1 baris.',
+      downloadBtn: 'Unduh Kleiyo Sekarang',
       changelogBtn: 'Changelog di GitHub',
       badges: ['Windows 10/11 & Linux x64', 'Gratis & Tanpa Iklan', 'Verifikasi SHA-256', 'Lokal-First Privacy'],
     },
@@ -580,7 +580,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       downloadCta: 'Download',
     },
     hero: {
-      brandTitle: 'Kleio',
+      brandTitle: 'Kleiyo',
       tagline: 'Native desktop music player for Windows & Linux.',
       winTab: 'Windows',
       linuxTab: 'Linux',
@@ -597,7 +597,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     featurePreviews: {
       heading: 'See every feature in motion.',
-      lead: 'More than bullet points — click each live mini-preview below to try how Kleio actually feels on desktop.',
+      lead: 'More than bullet points — click each live mini-preview below to try how Kleiyo actually feels on desktop.',
       dualDeck: {
         title: 'Streaming & Dual-Deck Gapless',
         body: 'Stream YouTube, YouTube Music, and HD Catalogs (Deezer & iTunes) with seamless gapless transitions, 0–12s Crossfade, and Auto-Radio.',
@@ -630,7 +630,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       discordRpc: {
         title: 'Discord Rich Presence & Streak',
         body: 'Show live tracks, album artwork, and progress on your Discord profile, paired with daily Listening Streaks, monthly lives, and milestone badges.',
-        statusHeader: 'LISTENING TO KLEIO',
+        statusHeader: 'LISTENING TO KLEIYO',
         activityPrefix: 'by',
         streakPickLabel: 'Preview streak badge:',
       },
@@ -650,10 +650,10 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     posters: {
       heading: 'Shareable Recap Posters & Lyric Cards.',
-      lead: 'Turn your last 30 days of listening into a scrapbook or editorial Recap Poster, and export favorite lyric snippets across 7 high-resolution Lyric Card themes directly inside Kleio.',
+      lead: 'Turn your last 30 days of listening into a scrapbook or editorial Recap Poster, and export favorite lyric snippets across 7 high-resolution Lyric Card themes directly inside Kleiyo.',
       recapTab: 'Recap Posters (2)',
       lyricTab: 'Lyric Cards (7)',
-      exportBadge: 'HD PNG Export · Built into Kleio',
+      exportBadge: 'HD PNG Export · Built into Kleiyo',
       pickStyleHint: 'Click any style to inspect full preview',
       recapHighlights: [
         'Automatically compiles listening minutes, play counts, artists, Top 5 tracks, Top 3 artists, and Streak badge',
@@ -663,7 +663,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       lyricHighlights: [
         'Pick any lines from your current track and render a share-ready Lyric Card in seconds',
         '7 visual themes: Aurora Dark, Aurora Light, Scrapbook Polaroid, Custom Photo, Ambient Gradient, Minimal Dark, & Minimal Light',
-        'Supports custom background photos with crisp legibility and clean Kleio framing',
+        'Supports custom background photos with crisp legibility and clean Kleiyo framing',
       ],
       recapItems: [
         {
@@ -726,7 +726,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     workbench: {
       heading: 'Test the audio & Island studio right here.',
-      lead: 'Explore Kleio’s three interactive workspaces — from the floating Windows Dynamic Island to Karaoke DSP and automatic lyric romanization.',
+      lead: 'Explore Kleiyo’s three interactive workspaces — from the floating Windows Dynamic Island to Karaoke DSP and automatic lyric romanization.',
       tabs: {
         island: 'Dynamic Island 6×6',
         dsp: 'Karaoke & Audio DSP',
@@ -789,7 +789,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     themes: {
       heading: 'Six built-in palettes, tuned to your mood.',
-      lead: 'Switch between Dark and Light modes and transform the entire Kleio window — from library sidebar to synced lyrics and player dock.',
+      lead: 'Switch between Dark and Light modes and transform the entire Kleiyo window — from library sidebar to synced lyrics and player dock.',
       darkLabel: 'Dark',
       lightLabel: 'Light',
       sidebarPlaying: 'Now Playing',
@@ -802,7 +802,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
         {
           id: 'plum',
           name: 'Plum',
-          note: 'Kleio’s signature warm velvet plum',
+          note: 'Kleiyo’s signature warm velvet plum',
           accent: '#A33556',
           accentSoft: '#F2A8BC',
           darkBg: '#110B10',
@@ -868,7 +868,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       ],
     },
     downloadBand: {
-      heading: 'Download Kleio for Windows & Linux.',
+      heading: 'Download Kleiyo for Windows & Linux.',
       lead: 'Choose direct desktop installers or SHA-256 verified one-line terminal scripts — ready to play out of the box.',
       winTitle: 'Windows 10 & 11 (64-bit)',
       winSub: 'NSIS Installer (.exe) · yt-dlp & deno bundled · SHA-256 auto-updates',
@@ -885,7 +885,7 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       copiedBtn: 'Copied',
       smartScreenTitle: 'Security & Windows SmartScreen',
       smartScreenBody:
-        'Because Kleio is a free indie app without a paid signing certificate, Windows SmartScreen may appear on first install on Windows:',
+        'Because Kleiyo is a free indie app without a paid signing certificate, Windows SmartScreen may appear on first install on Windows:',
       smartScreenSteps: [
         'Click "More info" on the SmartScreen prompt.',
         'Verify the file comes from the official Kleireez/Kleio GitHub Releases.',
@@ -898,11 +898,11 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       lead: 'Key details on Windows & Linux installation, terminal scripts, SmartScreen, and audio formats.',
       items: [
         {
-          q: 'Is Kleio genuinely free and ad-free?',
-          a: 'Yes. Kleio is free to use with no subscriptions and no ads. All official builds are published directly on GitHub Releases.',
+          q: 'Is Kleiyo genuinely free and ad-free?',
+          a: 'Yes. Kleiyo is free to use with no subscriptions and no ads. All official builds are published directly on GitHub Releases.',
         },
         {
-          q: 'How do I install Kleio via terminal on Windows or Linux?',
+          q: 'How do I install Kleiyo via terminal on Windows or Linux?',
           a: 'On Windows PowerShell run: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. On Linux x86_64 run: curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash (supports --method appimage or deb). Both verify SHA-256 automatically.',
         },
         {
@@ -911,22 +911,22 @@ export const CONTENT: Record<Locale, ContentBundle> = {
         },
         {
           q: 'Why does Windows SmartScreen appear on first install?',
-          a: 'Kleio is an unsigned indie build without a paid code-signing certificate. When downloaded from Kleireez/Kleio GitHub Releases, click "More info" -> "Run anyway". In-app updates also verify SHA-256 hashes.',
+          a: 'Kleiyo is an unsigned indie build without a paid code-signing certificate. When downloaded from Kleireez/Kleio GitHub Releases, click "More info" -> "Run anyway". In-app updates also verify SHA-256 hashes.',
         },
         {
           q: 'Can I play local FLAC files and listen offline?',
-          a: 'Yes. Kleio scans local MP3, FLAC, M4A, OGG, WAV, and OPUS folders and includes Save Offline support.',
+          a: 'Yes. Kleiyo scans local MP3, FLAC, M4A, OGG, WAV, and OPUS folders and includes Save Offline support.',
         },
         {
-          q: 'Is Kleio available for Linux and macOS?',
+          q: 'Is Kleiyo available for Linux and macOS?',
           a: 'Linux (x86_64) is supported via .AppImage, .deb, and our one-line Bash terminal installer. macOS is not available yet.',
         },
       ],
     },
     finale: {
       heading: 'Ready for a calmer desktop music player?',
-      subtitle: 'Install Kleio on Windows 10/11 or Linux x86_64 — free forever, local-first, via direct installer or one-line terminal script.',
-      downloadBtn: 'Download Kleio Now',
+      subtitle: 'Install Kleiyo on Windows 10/11 or Linux x86_64 — free forever, local-first, via direct installer or one-line terminal script.',
+      downloadBtn: 'Download Kleiyo Now',
       changelogBtn: 'Changelog on GitHub',
       badges: ['Windows 10/11 & Linux x64', 'Free & Ad-Free', 'SHA-256 Verified', 'Local-First Privacy'],
     },

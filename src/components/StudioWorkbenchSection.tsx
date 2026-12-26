@@ -60,7 +60,7 @@ export function StudioWorkbenchSection({ t }: StudioWorkbenchSectionProps) {
             {/* Light-Mode Segmented Console Tabs */}
             <div
               role="tablist"
-              aria-label="Kleio interactive studio"
+              aria-label="Kleiyo interactive studio"
               className="inline-flex flex-wrap gap-1.5 rounded-2xl bg-deck p-1.5"
             >
               {(

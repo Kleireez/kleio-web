@@ -106,7 +106,7 @@ export function PosterStudioSection({ t }: PosterStudioSectionProps) {
                   <div className="relative overflow-hidden rounded-[22px] bg-[#16111B] shadow-[0_28px_65px_-16px_rgba(27,19,30,0.42),0_0_0_1px_rgba(27,19,30,0.08)]">
                     <img
                       src={current.src}
-                      alt={`Kleio ${current.name}`}
+                      alt={`Kleiyo ${current.name}`}
                       className="block aspect-[4/5] w-full object-cover transition-opacity duration-300"
                     />
                   </div>

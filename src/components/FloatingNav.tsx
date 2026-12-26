@@ -73,7 +73,7 @@ export function FloatingNav({ t, locale, setLocale, release }: FloatingNavProps)
         {/* Clean Typographic Brand (No Icon) */}
         <a href="#top" className="flex items-baseline gap-2.5 transition hover:opacity-80">
           <span className="font-display text-xl font-bold tracking-[-0.03em] text-ivory">
-            Kleio
+            Kleiyo
           </span>
           <span className="hidden font-mono text-xs text-mist sm:inline">{release.version}</span>
         </a>

@@ -448,7 +448,7 @@ export function IslandWidget({
         >
           <img
             src="/assets/kleio-icon.png"
-            alt="Kleio track artwork"
+            alt="Kleiyo track artwork"
             className={`h-full w-full object-cover ${isVinyl && playing ? 'vinyl-spin' : ''}`}
           />
           {isVinyl && (

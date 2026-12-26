@@ -281,7 +281,7 @@ export default function App() {
                     <div className="inline-flex items-center gap-2.5 rounded-lg bg-[#F8F4F7] px-3 py-1.5 font-mono text-xs font-medium text-berry shadow-xs">
                       <Disc3 className="h-3.5 w-3.5 vinyl-spin" />
                       <span>
-                        Kleio {release.version} · Windows 10/11 &amp; Linux (x64)
+                        Kleiyo {release.version} · Windows 10/11 &amp; Linux (x64)
                       </span>
                     </div>
 
@@ -318,11 +318,11 @@ export default function App() {
                       <div className="flex items-center gap-3">
                         <img
                           src="/assets/kleio-icon.png"
-                          alt="Kleio icon"
+                          alt="Kleiyo icon"
                           className="h-11 w-11 rounded-xl"
                         />
                         <div>
-                          <p className="font-display text-base font-bold text-ivory">Kleio Desktop</p>
+                          <p className="font-display text-base font-bold text-ivory">Kleiyo Desktop</p>
                           <p className="font-mono text-[11px] text-mist">
                             Tauri v2 + Rust · Win &amp; Linux x64
                           </p>
@@ -350,7 +350,7 @@ export default function App() {
         <div className="flex w-full flex-col gap-6 px-5 sm:flex-row sm:items-end sm:justify-between sm:px-10 lg:px-16">
           <div>
             <div className="flex items-baseline gap-2.5">
-              <span className="font-display text-base font-bold text-ivory">Kleio</span>
+              <span className="font-display text-base font-bold text-ivory">Kleiyo</span>
               <span className="font-mono text-xs text-mist">{release.version}</span>
             </div>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-mist">{t.footer.tagline}</p>

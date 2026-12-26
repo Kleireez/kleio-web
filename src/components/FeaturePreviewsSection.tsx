@@ -359,7 +359,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                   >
                     <img
                       src="/assets/kleio-icon.png"
-                      alt="Kleio Discord RPC artwork"
+                      alt="Kleiyo Discord RPC artwork"
                       className="h-full w-full rounded-[10px] object-cover"
                     />
                     <span className="absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-[#111218]" />
@@ -512,7 +512,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                     />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-xs font-semibold text-[#FAF6F3]">Feather</p>
-                      <p className="truncate text-[11px] text-[#ABA1B0]">Nujabes · Kleio</p>
+                      <p className="truncate text-[11px] text-[#ABA1B0]">Nujabes · Kleiyo</p>
                     </div>
                   </div>
                   <div className="mt-3.5 flex items-center justify-center gap-3 rounded-xl bg-white/[0.06] py-2">
@@ -547,7 +547,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
                           <Disc3 className={`h-4 w-4 ${smtcPlaying ? 'vinyl-spin' : ''}`} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11px] font-medium text-[#FAF6F3]">Kleio Desktop</p>
+                          <p className="truncate text-[11px] font-medium text-[#FAF6F3]">Kleiyo Desktop</p>
                           <p className="truncate font-mono text-[10px] text-[#ABA1B0]">
                             Feather · FLAC 24-bit
                           </p>
@@ -629,7 +629,7 @@ export function FeaturePreviewsSection({ t }: FeaturePreviewsSectionProps) {
 
                   <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-3">
                     <span className="font-mono text-[10px]" style={{ color: currentCardStyle.accent }}>
-                      Kleio Lyric Card · {currentCardStyle.name}
+                      Kleiyo Lyric Card · {currentCardStyle.name}
                     </span>
                     <button
                       type="button"

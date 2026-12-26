@@ -100,7 +100,7 @@ export function ThemeGallerySection({ t }: ThemeGallerySectionProps) {
               <div className="flex items-center gap-2.5">
                 <img src="/assets/kleio-icon.png" alt="" className="h-6 w-6 rounded-md" />
                 <span className="font-display text-sm font-bold" style={{ color: inkPrimary }}>
-                  Kleio
+                  Kleiyo
                 </span>
                 <span
                   className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium"

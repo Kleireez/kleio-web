@@ -115,8 +115,8 @@ export function HeroAppPreview({ locale }: HeroAppPreviewProps) {
           id: 'exit-ambient',
           label: 'Exit Ambient (Esc)',
           detail: isId
-            ? 'Klik untuk kembali ke tampilan Home & perpustakaan Kleio.'
-            : 'Click to switch back to Kleio Home & Library view.',
+            ? 'Klik untuk kembali ke tampilan Home & perpustakaan Kleiyo.'
+            : 'Click to switch back to Kleiyo Home & Library view.',
           top: '6.5%',
           left: '93%',
           onTrigger: () => setViewMode('home'),
@@ -163,8 +163,8 @@ export function HeroAppPreview({ locale }: HeroAppPreviewProps) {
             src={mainSrc}
             alt={
               isHome
-                ? 'Kleio desktop Home view showing Monokrom Now in Rotation, Heavy Rotation, Collections, Dynamic Island, and synced lyrics'
-                : 'Kleio Ambient Mode fullscreen view showing live clock, Monokrom album cover, mirrored waveform, and playback controls'
+                ? 'Kleiyo desktop Home view showing Monokrom Now in Rotation, Heavy Rotation, Collections, Dynamic Island, and synced lyrics'
+                : 'Kleiyo Ambient Mode fullscreen view showing live clock, Monokrom album cover, mirrored waveform, and playback controls'
             }
             className="block w-full select-none object-cover transition-opacity duration-300"
           />
@@ -364,7 +364,7 @@ export function HeroAppPreview({ locale }: HeroAppPreviewProps) {
         >
           <img
             src={secondarySrc}
-            alt={isHome ? 'Kleio Ambient Mode preview' : 'Kleio Home View preview'}
+            alt={isHome ? 'Kleiyo Ambient Mode preview' : 'Kleiyo Home View preview'}
             className="block aspect-video w-full object-cover transition duration-300 group-hover:scale-[1.03]"
           />
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3 py-2">
