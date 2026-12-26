@@ -131,7 +131,7 @@ export function FloatingNav({ t, locale, setLocale, release }: FloatingNavProps)
           </div>
 
           <a
-            href={release.downloadUrl}
+            href="#download"
             className="hidden items-center gap-2 rounded-xl bg-ivory px-4 py-2 text-sm font-semibold text-white transition hover:bg-berry sm:inline-flex"
           >
             <Download className="h-4 w-4" />
@@ -178,7 +178,7 @@ export function FloatingNav({ t, locale, setLocale, release }: FloatingNavProps)
               </a>
             ))}
             <a
-              href={release.downloadUrl}
+              href="#download"
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-ivory px-4 py-3 text-sm font-semibold text-white"
             >

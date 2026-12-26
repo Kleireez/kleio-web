@@ -16,6 +16,9 @@ import { Reveal } from './Reveal'
 export const INSTALL_PS1_CMD =
   'irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex'
 
+export const INSTALL_SH_CMD =
+  'curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash'
+
 interface DownloadFaqBandProps {
   download: ContentBundle['downloadBand']
   faq: ContentBundle['faq']
@@ -33,15 +36,26 @@ function WindowsMark() {
   )
 }
 
+function LinuxMark() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3c-2.5 0-4 2-4 5 0 1.4-.5 2.7-1.5 4.2C5.4 13.8 5 15.4 5 17c0 1.8 1.2 3 3 3h8c1.8 0 3-1.2 3-3 0-1.6-.4-3.2-1.5-4.8C16.5 10.7 16 9.4 16 8c0-3-1.5-5-4-5Z" />
+      <circle cx="10.2" cy="7.5" r="0.7" fill="currentColor" stroke="none" />
+      <circle cx="13.8" cy="7.5" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M10.5 10.2c.9.5 2.1.5 3 0" />
+    </svg>
+  )
+}
+
 export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
-  const [copied, setCopied] = useState(false)
+  const [copiedId, setCopiedId] = useState<'win' | 'linux' | null>(null)
 
-  const handleCopy = async () => {
+  const handleCopy = async (id: 'win' | 'linux', cmd: string) => {
     try {
-      await navigator.clipboard.writeText(INSTALL_PS1_CMD)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(cmd)
+      setCopiedId(id)
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 2000)
     } catch {
       // Clipboard fallback ignored safely
     }
@@ -52,18 +66,29 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
       <section id="download" className="w-full bg-deck/75 py-24 md:py-28">
         <div className="w-full px-5 sm:px-10 lg:px-16">
           <Reveal>
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-ivory sm:text-5xl">
-                {download.heading}
-              </h2>
-              <p className="mt-3 text-base leading-relaxed text-mist">{download.lead}</p>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-ivory sm:text-5xl">
+                  {download.heading}
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-mist">{download.lead}</p>
+              </div>
+              <a
+                href={release.changelogUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex self-start items-center gap-1.5 rounded-xl bg-[#F8F4F7] px-4 py-2.5 font-mono text-xs font-medium text-pearl shadow-xs transition hover:bg-pill sm:self-auto"
+              >
+                <span>{download.releaseNotes}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-mist" />
+              </a>
             </div>
           </Reveal>
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Primary Windows Download Card (4 cols) */}
+            {/* Card 1: Windows 10 & 11 (4 cols) */}
             <Reveal delay={60} className="min-w-0 lg:col-span-4">
-              <div className="flex h-full flex-col justify-between rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.09)] sm:p-8">
+              <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-[#F8F4F7] p-6 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.09)] sm:p-8">
                 <div>
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-deck text-ivory">
                     <WindowsMark />
@@ -72,53 +97,20 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
                     {download.winTitle}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist">{download.winSub}</p>
-                </div>
 
-                <div className="mt-8 space-y-3">
-                  <a
-                    href={release.downloadUrl}
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-ivory px-5 py-4 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(27,19,30,0.3)] transition hover:bg-berry"
-                  >
-                    <ArrowDownToLine className="h-4 w-4 shrink-0" />
-                    <span>
-                      {download.downloadBtn} ({release.version} · {release.fileSizeLabel})
-                    </span>
-                  </a>
-                  <a
-                    href={release.changelogUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-deck py-3 font-mono text-xs text-pearl transition hover:bg-pill"
-                  >
-                    <span>{download.releaseNotes}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* PowerShell 1-Line Terminal Installer Card (4 cols) */}
-            <Reveal delay={100} className="min-w-0 lg:col-span-4">
-              <div className="flex h-full flex-col justify-between rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.08)] sm:p-8">
-                <div>
-                  <div className="flex items-center gap-2 text-berry">
-                    <Terminal className="h-4 w-4" />
-                    <h3 className="font-mono text-xs font-semibold uppercase tracking-wider">
-                      {download.terminalTitle}
-                    </h3>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-mist">{download.terminalLead}</p>
-
-                  {/* Copyable PowerShell Command Block */}
-                  <div className="mt-4 rounded-2xl bg-[#16111B] p-3.5 text-[#FAF6F3] shadow-[0_12px_26px_-10px_rgba(27,19,30,0.3)]">
+                  {/* PowerShell 1-Liner Box */}
+                  <div className="mt-5 rounded-2xl bg-[#16111B] p-3.5 text-[#FAF6F3] shadow-[0_12px_26px_-10px_rgba(27,19,30,0.28)]">
                     <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
-                      <span className="font-mono text-[10px] text-[#ABA1B0]">PowerShell</span>
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#ABA1B0]">
+                        <Terminal className="h-3 w-3 text-[#F2A8BC]" />
+                        {download.winTerminalLabel}
+                      </span>
                       <button
                         type="button"
-                        onClick={handleCopy}
+                        onClick={() => handleCopy('win', INSTALL_PS1_CMD)}
                         className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-medium text-[#FAF6F3] transition hover:bg-white/20 cursor-pointer"
                       >
-                        {copied ? (
+                        {copiedId === 'win' ? (
                           <>
                             <Check className="h-3 w-3 text-emerald-300" />
                             <span>{download.copiedBtn}</span>
@@ -137,39 +129,123 @@ export function DownloadFaqBand({ download, faq, release }: DownloadFaqBandProps
                   </div>
                 </div>
 
-                <ul className="mt-5 space-y-2.5">
-                  {download.terminalPoints.map((pt) => (
-                    <li key={pt} className="flex items-start gap-2 text-xs leading-relaxed text-pearl">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-berry" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6 space-y-2.5">
+                  <a
+                    href={release.downloadUrl}
+                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-ivory px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(27,19,30,0.3)] transition hover:bg-berry"
+                  >
+                    <ArrowDownToLine className="h-4 w-4 shrink-0" />
+                    <span>
+                      {download.winDownloadBtn} ({release.version} · {release.fileSizeLabel})
+                    </span>
+                  </a>
+                </div>
               </div>
             </Reveal>
 
-            {/* Windows SmartScreen Guide (4 cols) */}
-            <Reveal delay={140} className="min-w-0 lg:col-span-4">
-              <div className="h-full rounded-3xl bg-[#F8F4F7] p-7 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.08)] sm:p-8">
-                <div className="flex items-center gap-2 text-berry">
-                  <ShieldCheck className="h-4 w-4" />
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-wider">
-                    {download.smartScreenTitle}
+            {/* Card 2: Linux x86_64 (4 cols) */}
+            <Reveal delay={100} className="min-w-0 lg:col-span-4">
+              <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-[#F8F4F7] p-6 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.09)] sm:p-8">
+                <div>
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-deck text-berry">
+                    <LinuxMark />
+                  </span>
+                  <h3 className="mt-5 font-display text-2xl font-semibold text-ivory">
+                    {download.linuxTitle}
                   </h3>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-mist">
-                  {download.smartScreenBody}
-                </p>
-                <ol className="mt-5 space-y-3">
-                  {download.smartScreenSteps.map((step, i) => (
-                    <li key={step} className="flex items-start gap-2.5 text-sm text-pearl">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deck font-mono text-[10px] font-semibold text-berry">
-                        {i + 1}
+                  <p className="mt-2 text-sm leading-relaxed text-mist">{download.linuxSub}</p>
+
+                  {/* Bash / Terminal 1-Liner Box */}
+                  <div className="mt-5 rounded-2xl bg-[#16111B] p-3.5 text-[#FAF6F3] shadow-[0_12px_26px_-10px_rgba(27,19,30,0.28)]">
+                    <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#ABA1B0]">
+                        <Terminal className="h-3 w-3 text-[#E6BC8A]" />
+                        {download.linuxTerminalLabel}
                       </span>
-                      <span>{step}</span>
-                    </li>
-                  ))}
-                </ol>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy('linux', INSTALL_SH_CMD)}
+                        className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1 font-mono text-[10px] font-medium text-[#FAF6F3] transition hover:bg-white/20 cursor-pointer"
+                      >
+                        {copiedId === 'linux' ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-300" />
+                            <span>{download.copiedBtn}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>{download.copyBtn}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <code className="mt-2.5 block break-all font-mono text-[11px] leading-relaxed text-[#E6BC8A]">
+                      {INSTALL_SH_CMD}
+                    </code>
+                  </div>
+
+                  <p className="mt-3 font-mono text-[10px] leading-relaxed text-mist">
+                    {download.linuxFlagsNote}
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-2.5">
+                  <a
+                    href={release.linuxAppImageUrl}
+                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-ivory px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(27,19,30,0.3)] transition hover:bg-berry"
+                  >
+                    <ArrowDownToLine className="h-4 w-4 shrink-0" />
+                    <span>
+                      {download.linuxAppImageBtn}
+                      {release.linuxAppImageSizeLabel ? ` (${release.linuxAppImageSizeLabel})` : ''}
+                    </span>
+                  </a>
+                  <a
+                    href={release.linuxDebUrl}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-deck py-2.5 font-mono text-xs text-pearl transition hover:bg-pill"
+                  >
+                    <span>
+                      {download.linuxDebBtn}
+                      {release.linuxDebSizeLabel ? ` · ${release.linuxDebSizeLabel}` : ''}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Card 3: Security & Windows SmartScreen Guide (4 cols) */}
+            <Reveal delay={140} className="min-w-0 lg:col-span-4">
+              <div className="flex h-full min-w-0 flex-col justify-between rounded-3xl bg-[#F8F4F7] p-6 shadow-[0_14px_40px_-14px_rgba(27,19,30,0.08)] sm:p-8">
+                <div>
+                  <div className="flex items-center gap-2 text-berry">
+                    <ShieldCheck className="h-4 w-4" />
+                    <h3 className="font-mono text-xs font-semibold uppercase tracking-wider">
+                      {download.smartScreenTitle}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-mist">
+                    {download.smartScreenBody}
+                  </p>
+                  <ol className="mt-5 space-y-3">
+                    {download.smartScreenSteps.map((step, i) => (
+                      <li key={step} className="flex items-start gap-2.5 text-sm text-pearl">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-deck font-mono text-[10px] font-semibold text-berry">
+                          {i + 1}
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="mt-6 rounded-2xl bg-deck p-4">
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-pearl">
+                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-berry" />
+                    <span>{download.shaNote}</span>
+                  </p>
+                </div>
               </div>
             </Reveal>
           </div>

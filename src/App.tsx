@@ -9,7 +9,11 @@ import {
   Terminal,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { DownloadFaqBand, INSTALL_PS1_CMD } from './components/DownloadFaqBand'
+import {
+  DownloadFaqBand,
+  INSTALL_PS1_CMD,
+  INSTALL_SH_CMD,
+} from './components/DownloadFaqBand'
 import { FeaturePreviewsSection } from './components/FeaturePreviewsSection'
 import { FloatingNav } from './components/FloatingNav'
 import { HeroAppPreview } from './components/HeroAppPreview'
@@ -18,7 +22,11 @@ import { Reveal } from './components/Reveal'
 import { StudioWorkbenchSection } from './components/StudioWorkbenchSection'
 import { ThemeGallerySection } from './components/ThemeGallerySection'
 import { CONTENT, type Locale } from './data/content'
-import { useLatestRelease } from './hooks/useLatestRelease'
+import {
+  detectInitialPlatform,
+  useLatestRelease,
+  type PlatformId,
+} from './hooks/useLatestRelease'
 
 function WindowsMark({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -28,13 +36,40 @@ function WindowsMark({ className = 'h-4 w-4' }: { className?: string }) {
   )
 }
 
+function LinuxMark({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 3c-2.5 0-4 2-4 5 0 1.4-.5 2.7-1.5 4.2C5.4 13.8 5 15.4 5 17c0 1.8 1.2 3 3 3h8c1.8 0 3-1.2 3-3 0-1.6-.4-3.2-1.5-4.8C16.5 10.7 16 9.4 16 8c0-3-1.5-5-4-5Z" />
+      <circle cx="10.2" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="13.8" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+      <path d="M10.5 10.2c.9.5 2.1.5 3 0" />
+    </svg>
+  )
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>('id')
+  const [platform, setPlatform] = useState<PlatformId>(() => detectInitialPlatform())
   const [scrollShift, setScrollShift] = useState(0)
   const [heroCopied, setHeroCopied] = useState(false)
 
   const release = useLatestRelease()
   const t = CONTENT[locale]
+  const isLinux = platform === 'linux'
+  const activeTerminalCmd = isLinux ? INSTALL_SH_CMD : INSTALL_PS1_CMD
+  const activeDownloadUrl = isLinux ? release.linuxAppImageUrl : release.downloadUrl
+  const activeSizeBadge = isLinux
+    ? release.linuxAppImageSizeLabel ?? 'x86_64'
+    : release.fileSizeLabel
 
   useEffect(() => {
     document.documentElement.lang = locale
@@ -59,7 +94,7 @@ export default function App() {
 
   const handleHeroCopy = async () => {
     try {
-      await navigator.clipboard.writeText(INSTALL_PS1_CMD)
+      await navigator.clipboard.writeText(activeTerminalCmd)
       setHeroCopied(true)
       window.setTimeout(() => setHeroCopied(false), 2000)
     } catch {
@@ -87,17 +122,59 @@ export default function App() {
                   {t.hero.tagline}
                 </p>
 
+                {/* OS Switcher: Windows | Linux */}
+                <div
+                  role="tablist"
+                  aria-label="Select operating system"
+                  className="mt-6 inline-flex items-center gap-1 rounded-xl bg-deck p-1"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={!isLinux}
+                    onClick={() => {
+                      setPlatform('windows')
+                      setHeroCopied(false)
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      !isLinux
+                        ? 'bg-ivory text-white shadow-xs'
+                        : 'text-mist hover:text-ivory'
+                    }`}
+                  >
+                    <WindowsMark className="h-3.5 w-3.5" />
+                    <span>{t.hero.winTab}</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isLinux}
+                    onClick={() => {
+                      setPlatform('linux')
+                      setHeroCopied(false)
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      isLinux
+                        ? 'bg-ivory text-white shadow-xs'
+                        : 'text-mist hover:text-ivory'
+                    }`}
+                  >
+                    <LinuxMark className="h-3.5 w-3.5" />
+                    <span>{t.hero.linuxTab}</span>
+                  </button>
+                </div>
+
                 {/* Simple, Confident Action Cluster */}
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-4 flex flex-wrap items-center gap-3">
                   <a
-                    href={release.downloadUrl}
+                    href={activeDownloadUrl}
                     data-primary-cta
                     className="inline-flex items-center gap-3 rounded-xl bg-ivory px-6 py-4 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(27,19,30,0.35)] transition hover:-translate-y-0.5 hover:bg-berry"
                   >
-                    <WindowsMark className="h-4 w-4" />
-                    <span>{t.hero.downloadCta}</span>
+                    {isLinux ? <LinuxMark className="h-4 w-4" /> : <WindowsMark className="h-4 w-4" />}
+                    <span>{isLinux ? t.hero.downloadLinuxCta : t.hero.downloadWinCta}</span>
                     <span className="rounded-md bg-white/15 px-2 py-0.5 font-mono text-[11px] font-medium text-white/90">
-                      {release.fileSizeLabel}
+                      {activeSizeBadge}
                     </span>
                   </a>
 
@@ -124,14 +201,20 @@ export default function App() {
                   </a>
                 </div>
 
-                {/* PowerShell 1-Line Terminal Installer Box */}
+                {/* Terminal 1-Line Installer Box (Switches PowerShell <-> Bash by OS) */}
                 <div className="mt-5 w-full max-w-lg min-w-0">
-                  <p className="font-mono text-[11px] text-mist">{t.hero.terminalLabel}</p>
+                  <p className="font-mono text-[11px] text-mist">
+                    {isLinux ? t.hero.terminalLinuxLabel : t.hero.terminalWinLabel}
+                  </p>
                   <div className="mt-1.5 flex w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-xl bg-[#16111B] px-3.5 py-2.5 text-[#FAF6F3] shadow-[0_12px_28px_-12px_rgba(27,19,30,0.3)]">
                     <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
-                      <Terminal className="h-3.5 w-3.5 shrink-0 text-[#F2A8BC]" />
+                      <Terminal
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          isLinux ? 'text-[#E6BC8A]' : 'text-[#F2A8BC]'
+                        }`}
+                      />
                       <code className="block min-w-0 truncate font-mono text-[11px] text-[#FAF6F3]">
-                        {INSTALL_PS1_CMD}
+                        {activeTerminalCmd}
                       </code>
                     </div>
                     <button
@@ -156,7 +239,7 @@ export default function App() {
 
                 {/* Single Calm Version & Trust Line */}
                 <p className="mt-5 max-w-md font-mono text-xs leading-relaxed text-mist">
-                  {release.version} · {release.fileSizeLabel} · {t.hero.metaLine}
+                  {release.version} · {isLinux ? t.hero.metaLineLinux : t.hero.metaLineWin}
                 </p>
               </div>
 
@@ -182,13 +265,13 @@ export default function App() {
         {/* BAND 4 — FULL-WIDTH STUDIO WORKBENCH */}
         <StudioWorkbenchSection t={t.workbench} />
 
-        {/* BAND 4 — INTERACTIVE APP THEME GALLERY */}
+        {/* BAND 5 — INTERACTIVE APP THEME GALLERY */}
         <ThemeGallerySection t={t.themes} />
 
-        {/* BAND 5 — WINDOWS DOWNLOAD, POWERSHELL, SMARTSCREEN & FAQ */}
+        {/* BAND 6 — WINDOWS & LINUX DOWNLOAD, TERMINAL, SMARTSCREEN & FAQ */}
         <DownloadFaqBand download={t.downloadBand} faq={t.faq} release={release} />
 
-        {/* BAND 6 — CLEAN ROSEWOOD MIST CLOSING BANNER */}
+        {/* BAND 7 — CLEAN ROSEWOOD MIST CLOSING BANNER */}
         <section className="w-full py-20 md:py-28">
           <div className="w-full px-5 sm:px-10 lg:px-16">
             <Reveal>
@@ -198,7 +281,7 @@ export default function App() {
                     <div className="inline-flex items-center gap-2.5 rounded-lg bg-[#F8F4F7] px-3 py-1.5 font-mono text-xs font-medium text-berry shadow-xs">
                       <Disc3 className="h-3.5 w-3.5 vinyl-spin" />
                       <span>
-                        Kleio {release.version} · {release.fileSizeLabel} · Windows 10/11
+                        Kleio {release.version} · Windows 10/11 &amp; Linux (x64)
                       </span>
                     </div>
 
@@ -211,7 +294,7 @@ export default function App() {
 
                     <div className="mt-7 flex flex-wrap items-center gap-3">
                       <a
-                        href={release.downloadUrl}
+                        href="#download"
                         className="inline-flex items-center gap-2.5 rounded-xl bg-ivory px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-berry"
                       >
                         <Download className="h-4 w-4" />
@@ -241,7 +324,7 @@ export default function App() {
                         <div>
                           <p className="font-display text-base font-bold text-ivory">Kleio Desktop</p>
                           <p className="font-mono text-[11px] text-mist">
-                            Tauri v2 + Rust · NSIS x64
+                            Tauri v2 + Rust · Win &amp; Linux x64
                           </p>
                         </div>
                       </div>

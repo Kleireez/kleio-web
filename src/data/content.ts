@@ -18,13 +18,18 @@ export interface ContentBundle {
   hero: {
     brandTitle: string
     tagline: string
-    downloadCta: string
+    winTab: string
+    linuxTab: string
+    downloadWinCta: string
+    downloadLinuxCta: string
     changelogCta: string
     sourceCta: string
-    terminalLabel: string
+    terminalWinLabel: string
+    terminalLinuxLabel: string
     copyLabel: string
     copiedLabel: string
-    metaLine: string
+    metaLineWin: string
+    metaLineLinux: string
   }
   featurePreviews: {
     heading: string
@@ -157,16 +162,21 @@ export interface ContentBundle {
     lead: string
     winTitle: string
     winSub: string
-    downloadBtn: string
+    winDownloadBtn: string
+    winTerminalLabel: string
+    linuxTitle: string
+    linuxSub: string
+    linuxAppImageBtn: string
+    linuxDebBtn: string
+    linuxTerminalLabel: string
+    linuxFlagsNote: string
     releaseNotes: string
-    terminalTitle: string
-    terminalLead: string
-    terminalPoints: string[]
     copyBtn: string
     copiedBtn: string
     smartScreenTitle: string
     smartScreenBody: string
     smartScreenSteps: string[]
+    shaNote: string
   }
   faq: {
     heading: string
@@ -202,14 +212,19 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     hero: {
       brandTitle: 'Kleio',
-      tagline: 'Pemutar musik Windows yang langsung jalan.',
-      downloadCta: 'Unduh untuk Windows',
+      tagline: 'Pemutar musik desktop untuk Windows & Linux.',
+      winTab: 'Windows',
+      linuxTab: 'Linux',
+      downloadWinCta: 'Unduh untuk Windows',
+      downloadLinuxCta: 'Unduh untuk Linux',
       changelogCta: 'Changelog',
       sourceCta: 'Kode Sumber',
-      terminalLabel: 'Atau instal via PowerShell:',
+      terminalWinLabel: 'Atau instal via PowerShell (Windows):',
+      terminalLinuxLabel: 'Instal via Terminal (Linux x86_64):',
       copyLabel: 'Salin',
       copiedLabel: 'Tersalin',
-      metaLine: 'Windows 10/11 (64-bit) · Gratis, tanpa iklan, yt-dlp & deno sudah terpasang.',
+      metaLineWin: 'Windows 10/11 (64-bit) · Gratis, tanpa iklan, yt-dlp & deno sudah terpasang.',
+      metaLineLinux: 'Linux x86_64 (.AppImage & .deb) · Gratis, tanpa iklan, verifikasi SHA-256 otomatis.',
     },
     featurePreviews: {
       heading: 'Lihat langsung cara kerjanya.',
@@ -484,42 +499,42 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       ],
     },
     downloadBand: {
-      heading: 'Unduh Kleio untuk Windows.',
-      lead: 'Pilih installer NSIS (.exe) langsung atau pasang sekali perintah lewat PowerShell — semua dependensi audio sudah terpasang di dalam.',
+      heading: 'Unduh Kleio untuk Windows & Linux.',
+      lead: 'Tersedia installer langsung maupun skrip terminal 1 baris terverifikasi SHA-256 — semua dependensi audio sudah siap pakai.',
       winTitle: 'Windows 10 & 11 (64-bit)',
       winSub: 'Installer NSIS (.exe) · yt-dlp & deno bundled · Auto-update SHA-256',
-      downloadBtn: 'Unduh Installer Windows',
-      releaseNotes: 'Lihat rilis & changelog di GitHub',
-      terminalTitle: 'Instal via Terminal (PowerShell)',
-      terminalLead:
-        'Ingin lebih cepat tanpa buka browser? Tempel perintah berikut di Windows PowerShell:',
-      terminalPoints: [
-        'Otomatis mengambil rilis Windows x64 terbaru dari GitHub Releases',
-        'yt-dlp & deno sudah ter-bundle — tidak perlu install Python atau ffmpeg manual',
-        'Bebas pilih: installer .exe biasa atau perintah PowerShell 1 baris',
-      ],
-      copyBtn: 'Salin perintah',
-      copiedBtn: 'Perintah tersalin',
-      smartScreenTitle: 'Catatan Windows SmartScreen',
+      winDownloadBtn: 'Unduh Installer (.exe)',
+      winTerminalLabel: 'PowerShell (Windows)',
+      linuxTitle: 'Linux (x86_64)',
+      linuxSub: 'AppImage & paket .deb · Verifikasi sha256sum · Mendukung --method appimage|deb',
+      linuxAppImageBtn: 'Unduh .AppImage',
+      linuxDebBtn: 'Paket .deb (Debian/Ubuntu)',
+      linuxTerminalLabel: 'Bash / Terminal (Linux)',
+      linuxFlagsNote: 'Opsional: tambahkan -s -- --method deb atau --dir "$HOME/.local/bin"',
+      releaseNotes: 'Lihat semua rilis & changelog di GitHub',
+      copyBtn: 'Salin',
+      copiedBtn: 'Tersalin',
+      smartScreenTitle: 'Keamanan & Windows SmartScreen',
       smartScreenBody:
-        'Karena Kleio adalah proyek indie gratis tanpa sertifikat berbayar, Windows SmartScreen bisa tampil saat pemasangan pertama:',
+        'Karena Kleio adalah proyek indie gratis tanpa sertifikat berbayar, Windows SmartScreen bisa tampil saat pemasangan pertama di Windows:',
       smartScreenSteps: [
         'Klik "More info" (Info selengkapnya) pada dialog SmartScreen.',
         'Pastikan file berasal dari GitHub Releases resmi Kleireez/Kleio.',
         'Klik "Run anyway" (Tetap jalankan) untuk menyelesaikan instalasi.',
       ],
+      shaNote: 'Installer PowerShell & Bash otomatis memverifikasi checksum SHA-256 dari GitHub Releases.',
     },
     faq: {
       heading: 'Pertanyaan yang sering ditanyakan.',
-      lead: 'Hal penting seputar instalasi, PowerShell, SmartScreen, format audio, dan kompatibilitas Windows.',
+      lead: 'Hal penting seputar instalasi Windows & Linux, terminal, SmartScreen, dan format audio.',
       items: [
         {
           q: 'Apakah Kleio benar-benar gratis dan tanpa iklan?',
           a: 'Ya. Kleio gratis digunakan tanpa langganan dan tanpa iklan. Semua rilis resmi tersedia langsung di GitHub Releases.',
         },
         {
-          q: 'Apakah bisa diinstal lewat terminal atau tetap butuh install yt-dlp manual?',
-          a: 'Bisa keduanya! Kamu bisa instal lewat installer .exe biasa atau jalankan satu baris PowerShell: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. yt-dlp dan deno sudah ikut terpasang otomatis tanpa setup Python atau ffmpeg.',
+          q: 'Bagaimana cara instal Kleio lewat terminal di Windows dan Linux?',
+          a: 'Di Windows PowerShell jalankan: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. Di Linux x86_64 jalankan: curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash (mendukung --method appimage atau deb). Keduanya otomatis memverifikasi SHA-256.',
         },
         {
           q: 'Apakah impor playlist Spotify butuh Spotify Premium atau API key?',
@@ -534,21 +549,21 @@ export const CONTENT: Record<Locale, ContentBundle> = {
           a: 'Bisa. Kleio memindai folder lokal berformat MP3, FLAC, M4A, OGG, WAV, dan OPUS, serta menyediakan fitur Save Offline.',
         },
         {
-          q: 'Apakah tersedia untuk macOS atau Linux?',
-          a: 'Saat ini Kleio berfokus penuh pada pengalaman native Windows 10 dan Windows 11 (64-bit) termasuk SMTC, kontrol Taskbar, dan Dynamic Island multi-monitor.',
+          q: 'Apakah tersedia untuk Linux dan macOS?',
+          a: 'Versi Linux (x86_64) sudah tersedia dalam format .AppImage, .deb, dan installer terminal Bash. Untuk macOS belum tersedia saat ini.',
         },
       ],
     },
     finale: {
       heading: 'Siap pindah ke pemutar yang lebih tenang?',
-      subtitle: 'Pasang Kleio sekali klik di Windows 10/11 — gratis selamanya, lokal-first, dan langsung jalan tanpa setup terminal.',
-      downloadBtn: 'Unduh Kleio untuk Windows',
+      subtitle: 'Pasang Kleio di Windows 10/11 atau Linux x86_64 — gratis selamanya, lokal-first, bisa lewat installer maupun terminal 1 baris.',
+      downloadBtn: 'Unduh Kleio Sekarang',
       changelogBtn: 'Changelog di GitHub',
-      badges: ['Gratis & Tanpa Iklan', 'Zero CLI Setup', 'Auto-Update SHA-256', 'Lokal-First Privacy'],
+      badges: ['Windows 10/11 & Linux x64', 'Gratis & Tanpa Iklan', 'Verifikasi SHA-256', 'Lokal-First Privacy'],
     },
     footer: {
-      tagline: 'Pemutar musik desktop native untuk Windows 10 & 11. Dibangun dengan Tauri v2 & Rust.',
-      platform: 'Windows 10 / 11 (64-bit) · Gratis',
+      tagline: 'Pemutar musik desktop native untuk Windows & Linux. Dibangun dengan Tauri v2 & Rust.',
+      platform: 'Windows 10/11 & Linux (x86_64) · Gratis',
       github: 'GitHub',
       releases: 'Rilis & Changelog',
       issues: 'Laporkan Bug',
@@ -566,14 +581,19 @@ export const CONTENT: Record<Locale, ContentBundle> = {
     },
     hero: {
       brandTitle: 'Kleio',
-      tagline: 'Native music player for Windows.',
-      downloadCta: 'Download for Windows',
+      tagline: 'Native desktop music player for Windows & Linux.',
+      winTab: 'Windows',
+      linuxTab: 'Linux',
+      downloadWinCta: 'Download for Windows',
+      downloadLinuxCta: 'Download for Linux',
       changelogCta: 'Changelog',
       sourceCta: 'Source',
-      terminalLabel: 'Or install via PowerShell:',
+      terminalWinLabel: 'Or install via PowerShell (Windows):',
+      terminalLinuxLabel: 'Install via Terminal (Linux x86_64):',
       copyLabel: 'Copy',
       copiedLabel: 'Copied',
-      metaLine: 'Windows 10/11 (64-bit) · Free, ad-free, yt-dlp & deno bundled.',
+      metaLineWin: 'Windows 10/11 (64-bit) · Free, ad-free, yt-dlp & deno bundled.',
+      metaLineLinux: 'Linux x86_64 (.AppImage & .deb) · Free, ad-free, SHA-256 verified.',
     },
     featurePreviews: {
       heading: 'See every feature in motion.',
@@ -848,42 +868,42 @@ export const CONTENT: Record<Locale, ContentBundle> = {
       ],
     },
     downloadBand: {
-      heading: 'Download Kleio for Windows.',
-      lead: 'Grab the direct 64-bit NSIS (.exe) installer or install in one PowerShell line — every audio dependency comes bundled inside.',
+      heading: 'Download Kleio for Windows & Linux.',
+      lead: 'Choose direct desktop installers or SHA-256 verified one-line terminal scripts — ready to play out of the box.',
       winTitle: 'Windows 10 & 11 (64-bit)',
       winSub: 'NSIS Installer (.exe) · yt-dlp & deno bundled · SHA-256 auto-updates',
-      downloadBtn: 'Download Windows Installer',
-      releaseNotes: 'View release & changelog on GitHub',
-      terminalTitle: 'Install via Terminal (PowerShell)',
-      terminalLead:
-        'Prefer the command line? Paste this one-liner directly into Windows PowerShell:',
-      terminalPoints: [
-        'Automatically pulls the latest official Windows x64 build from GitHub Releases',
-        'yt-dlp & deno are already bundled — no manual Python or ffmpeg setup',
-        'Your choice: classic .exe installer or 1-line PowerShell script',
-      ],
-      copyBtn: 'Copy command',
-      copiedBtn: 'Copied to clipboard',
-      smartScreenTitle: 'Windows SmartScreen Note',
+      winDownloadBtn: 'Download Installer (.exe)',
+      winTerminalLabel: 'PowerShell (Windows)',
+      linuxTitle: 'Linux (x86_64)',
+      linuxSub: 'AppImage & .deb package · sha256sum verified · Supports --method appimage|deb',
+      linuxAppImageBtn: 'Download .AppImage',
+      linuxDebBtn: '.deb Package (Debian/Ubuntu)',
+      linuxTerminalLabel: 'Bash / Terminal (Linux)',
+      linuxFlagsNote: 'Optional: pass -s -- --method deb or --dir "$HOME/.local/bin"',
+      releaseNotes: 'View all releases & changelog on GitHub',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied',
+      smartScreenTitle: 'Security & Windows SmartScreen',
       smartScreenBody:
-        'Because Kleio is a free indie app without a paid signing certificate, Windows SmartScreen may appear on first install:',
+        'Because Kleio is a free indie app without a paid signing certificate, Windows SmartScreen may appear on first install on Windows:',
       smartScreenSteps: [
         'Click "More info" on the SmartScreen prompt.',
         'Verify the file comes from the official Kleireez/Kleio GitHub Releases.',
         'Click "Run anyway" to complete setup.',
       ],
+      shaNote: 'Both PowerShell and Bash terminal installers verify SHA-256 checksums from GitHub Releases.',
     },
     faq: {
       heading: 'Frequently asked questions.',
-      lead: 'Key details on installation, PowerShell, SmartScreen, audio formats, and Windows support.',
+      lead: 'Key details on Windows & Linux installation, terminal scripts, SmartScreen, and audio formats.',
       items: [
         {
           q: 'Is Kleio genuinely free and ad-free?',
           a: 'Yes. Kleio is free to use with no subscriptions and no ads. All official builds are published directly on GitHub Releases.',
         },
         {
-          q: 'Can I install via terminal, and do I need to install yt-dlp myself?',
-          a: 'You can install either via the direct .exe installer or one PowerShell line: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. yt-dlp and deno are bundled automatically with zero Python or ffmpeg setup.',
+          q: 'How do I install Kleio via terminal on Windows or Linux?',
+          a: 'On Windows PowerShell run: irm https://raw.githubusercontent.com/Kleireez/Kleio/main/install.ps1 | iex. On Linux x86_64 run: curl -fsSL https://raw.githubusercontent.com/Kleireez/Kleio/main/install.sh | bash (supports --method appimage or deb). Both verify SHA-256 automatically.',
         },
         {
           q: 'Does Spotify playlist import need Spotify Premium or an API key?',
@@ -898,21 +918,21 @@ export const CONTENT: Record<Locale, ContentBundle> = {
           a: 'Yes. Kleio scans local MP3, FLAC, M4A, OGG, WAV, and OPUS folders and includes Save Offline support.',
         },
         {
-          q: 'Is Kleio available for macOS or Linux?',
-          a: 'Right now Kleio focuses exclusively on native Windows 10 and Windows 11 (64-bit), including SMTC Quick Settings, Taskbar thumbnail controls, and multi-monitor Dynamic Island.',
+          q: 'Is Kleio available for Linux and macOS?',
+          a: 'Linux (x86_64) is supported via .AppImage, .deb, and our one-line Bash terminal installer. macOS is not available yet.',
         },
       ],
     },
     finale: {
       heading: 'Ready for a calmer desktop music player?',
-      subtitle: 'Install Kleio in one click on Windows 10/11 — free forever, local-first, and ready to play with zero terminal setup.',
-      downloadBtn: 'Download Kleio for Windows',
+      subtitle: 'Install Kleio on Windows 10/11 or Linux x86_64 — free forever, local-first, via direct installer or one-line terminal script.',
+      downloadBtn: 'Download Kleio Now',
       changelogBtn: 'Changelog on GitHub',
-      badges: ['Free & Ad-Free', 'Zero CLI Setup', 'SHA-256 Auto-Update', 'Local-First Privacy'],
+      badges: ['Windows 10/11 & Linux x64', 'Free & Ad-Free', 'SHA-256 Verified', 'Local-First Privacy'],
     },
     footer: {
-      tagline: 'Native desktop music player for Windows 10 & 11. Built with Tauri v2 & Rust.',
-      platform: 'Windows 10 / 11 (64-bit) · Free',
+      tagline: 'Native desktop music player for Windows & Linux. Built with Tauri v2 & Rust.',
+      platform: 'Windows 10/11 & Linux (x86_64) · Free',
       github: 'GitHub',
       releases: 'Releases & Changelog',
       issues: 'Report an Issue',
